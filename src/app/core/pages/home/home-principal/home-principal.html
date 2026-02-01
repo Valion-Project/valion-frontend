@@ -1,0 +1,19 @@
+<div style="height: 100%;">
+    @switch (role) {
+        @case ('SUPER_ADMIN') {
+            <app-home-superadmin></app-home-superadmin>
+        }
+        @case ('ADMIN') {
+            <app-home-admin></app-home-admin>
+        }
+        @case ('BRANCH') {
+            <app-home-branch></app-home-branch>
+        }
+        @case ('CLIENT') {
+            <app-home-client></app-home-client>
+        }
+        @default {
+            <app-page-not-found [injected]="true"></app-page-not-found>
+        }
+    }
+</div>

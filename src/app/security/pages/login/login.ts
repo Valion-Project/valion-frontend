@@ -1,4 +1,10 @@
 import { Component } from '@angular/core';
+import {LoginDto} from "../../models/login.dto";
+import {LoginService} from "../../services/login/login.service";
+import {MatSnackBar} from "@angular/material/snack-bar";
+import {Router} from "@angular/router";
+import {ErrorMessage} from "../../../shared/models/error-message";
+import {ErrorSnackBar} from "../../../shared/pages/error-snack-bar/error-snack-bar";
 
 @Component({
   selector: 'app-login',
@@ -7,5 +13,34 @@ import { Component } from '@angular/core';
   styleUrl: './login.css',
 })
 export class Login {
+  loading: boolean = false;
 
+  login: LoginDto;
+
+  constructor(private loginService: LoginService, private snackBar: MatSnackBar,
+              private router: Router) {
+    this.login = {} as LoginDto;
+  }
+
+  onLogin() {
+    this.loading = true;
+    this.snackBar.open('Iniciando sesión');
+    this.loginService.create(this.login).subscribe({
+      next: (response) => {
+        this.loading = false;
+        this.snackBar.dismiss();
+        localStorage.setItem('token', response.token);
+        this.router.navigate(['/home', response.role]).then();
+      },
+      error: (error: ErrorMessage) => {
+        this.loading = false;
+        this.snackBar.openFromComponent(ErrorSnackBar, {
+          data: {
+            messages: error.message
+          },
+          duration: 2000
+        });
+      }
+    });
+  }
 }
