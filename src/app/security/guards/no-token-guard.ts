@@ -13,8 +13,8 @@ export const noTokenGuard: CanActivateFn = () => {
 
   if (localStorage.getItem('token')) {
     return userService.getObject().pipe(
-        map((response) => {
-          return router.createUrlTree(['/home', response.user.role]);
+        map(() => {
+          return router.createUrlTree(['/selection-context']);
         }),
         catchError((error: ErrorMessage) => {
           localStorage.removeItem('token');

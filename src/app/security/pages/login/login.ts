@@ -30,7 +30,7 @@ export class Login {
         this.loading = false;
         this.snackBar.dismiss();
         localStorage.setItem('token', response.token);
-        this.router.navigate(['/home', response.role]).then();
+        this.router.navigate(['/selection-context']).then();
       },
       error: (error: ErrorMessage) => {
         this.loading = false;

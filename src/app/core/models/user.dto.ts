@@ -1,4 +1,9 @@
 export interface UserDto {
   id: number;
-  role: string;
+  name: string;
+  lastName: string;
+  email: string;
+  password: string;
+  tokenVersion: number;
+  isSuperAdmin: boolean;
 }

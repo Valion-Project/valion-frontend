@@ -14,10 +14,9 @@ import {MatFormFieldModule} from "@angular/material/form-field";
 import {FormsModule} from "@angular/forms";
 import {MatInputModule} from "@angular/material/input";
 import { HomePrincipal } from './core/pages/home/home-principal/home-principal';
-import { HomeSuperadmin } from './core/pages/home/home-superadmin/home-superadmin';
-import { HomeAdmin } from './core/pages/home/home-admin/home-admin';
-import { HomeBranch } from './core/pages/home/home-branch/home-branch';
+import { HomeOperator } from './core/pages/home/home-operator/home-operator';
 import { HomeClient } from './core/pages/home/home-client/home-client';
+import { SelectionContext } from './security/pages/selection-context/selection-context';
 
 @NgModule({
   declarations: [
@@ -26,10 +25,9 @@ import { HomeClient } from './core/pages/home/home-client/home-client';
     ErrorSnackBar,
     PageNotFound,
     HomePrincipal,
-    HomeSuperadmin,
-    HomeAdmin,
-    HomeBranch,
-    HomeClient
+    HomeOperator,
+    HomeClient,
+    SelectionContext
   ],
   imports: [
     BrowserModule,

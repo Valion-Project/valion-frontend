@@ -10,7 +10,6 @@ html {
   height: 100%;
   @include mat.theme((
     color: (
-      //primary: themeColors.$primary-palette
       primary: mat.$rose-palette
     ),
     typography: Roboto,

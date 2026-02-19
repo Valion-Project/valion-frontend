@@ -19,9 +19,9 @@ export class PageNotFound {
     if (localStorage.getItem('token') && !this.injected) {
       this.snackBar.open('Regresando a pagina principal');
       this.userService.getObject().subscribe({
-        next: (response) => {
+        next: () => {
           this.snackBar.dismiss();
-          this.router.navigate(['/home', response.user.role]).then();
+          this.router.navigate(['/selection-context']).then();
         },
         error: () => {
           this.snackBar.dismiss();
