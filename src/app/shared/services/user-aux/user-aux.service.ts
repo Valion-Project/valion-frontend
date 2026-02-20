@@ -13,7 +13,15 @@ export class UserAuxService {
     this.user = user;
   }
 
+  getUser(): UserDto {
+    return this.user;
+  }
+
   setContextOptions(contextOptions: ContextOptions) {
     this.contextOptions = contextOptions;
+  }
+
+  getContextOptions(): ContextOptions {
+    return this.contextOptions;
   }
 }
