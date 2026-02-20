@@ -1,1 +1,40 @@
-<p>selection-context works!</p>
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 16px">
+    <h2 style="margin: 0">Selecciona un perfil</h2>
+    @if (contextOptions.superadmin) {
+        <mat-card (click)="selectMode('SUPERADMIN')">
+            <mat-card-title>Super Administrador</mat-card-title>
+            <mat-card-content>
+                Acceso total al sistema
+            </mat-card-content>
+        </mat-card>
+    }
+    @if (contextOptions.client) {
+        <mat-card (click)="selectMode('CLIENT')">
+            <mat-card-title>Cliente</mat-card-title>
+            <mat-card-content>
+                Ir a la aplicación de cliente
+            </mat-card-content>
+        </mat-card>
+    }
+    @for (companyContextOption of contextOptions.companies; track companyContextOption.id) {
+        <div style="display: flex; flex-direction: column; gap: 16px">
+            <h3 style="margin: 0">{{ companyContextOption.name }}</h3>
+            <div class="profile-cards">
+                @for (profileContextOptions of companyContextOption.profiles; track profileContextOptions.id) {
+                    <mat-card (click)="selectMode(profileContextOptions.domain)">
+                        <mat-card-title>
+                            {{ profileContextOptions.name }} - {{ profileContextOptions.domain }}
+                        </mat-card-title>
+                        <mat-card-content>
+                            @if (profileContextOptions.branchName !== '') {
+                                Sucursal - {{ profileContextOptions.branchName }}
+                            } @else {
+                                Administración de empresa
+                            }
+                        </mat-card-content>
+                    </mat-card>
+                }
+            </div>
+        </div>
+    }
+</div>

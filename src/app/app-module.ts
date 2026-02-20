@@ -17,6 +17,7 @@ import { HomePrincipal } from './core/pages/home/home-principal/home-principal';
 import { HomeOperator } from './core/pages/home/home-operator/home-operator';
 import { HomeClient } from './core/pages/home/home-client/home-client';
 import { SelectionContext } from './security/pages/selection-context/selection-context';
+import {MatCardModule} from "@angular/material/card";
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import { SelectionContext } from './security/pages/selection-context/selection-c
     MatFormFieldModule,
     MatInputModule,
     FormsModule,
+    MatCardModule,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
