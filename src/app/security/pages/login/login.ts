@@ -26,10 +26,10 @@ export class Login {
     this.loading = true;
     this.snackBar.open('Iniciando sesión');
     this.loginService.create(this.login).subscribe({
-      next: (response) => {
+      next: (loginApiResponse) => {
         this.loading = false;
         this.snackBar.dismiss();
-        localStorage.setItem('token', response.token);
+        localStorage.setItem('token', loginApiResponse.token);
         this.router.navigate(['/selection-context']).then();
       },
       error: (error: ErrorMessage) => {

@@ -1,5 +1,11 @@
+import {UserProfileDto} from "../user-profile.dto";
+
 export interface UserProfileApiResponse {
   contextOptions: ContextOptions;
+  token: string;
+  type: string;
+  userProfile: UserProfileDto;
+  success: boolean;
 }
 
 export interface ContextOptions {

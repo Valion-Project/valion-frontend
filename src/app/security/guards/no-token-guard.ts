@@ -14,22 +14,26 @@ export const noTokenGuard: CanActivateFn = () => {
   const userAuxService = inject(UserAuxService);
 
   if (localStorage.getItem('token')) {
-    return userService.getObject().pipe(
-        map((userApiResponse) => {
-          userAuxService.setUser(userApiResponse.user);
-          return router.createUrlTree(['/selection-context']);
-        }),
-        catchError((error: ErrorMessage) => {
-          localStorage.removeItem('token');
-          snackBar.openFromComponent(ErrorSnackBar, {
-            data: {
-              messages: error.message
-            },
-            duration: 2000
-          });
-          return of(true);
-        })
-    );
+    if (userAuxService.getUser().id === undefined) {
+      return userService.getObject().pipe(
+          map((userApiResponse) => {
+            userAuxService.setUser(userApiResponse.user);
+            return router.createUrlTree(['/selection-context']);
+          }),
+          catchError((error: ErrorMessage) => {
+            localStorage.removeItem('token');
+            snackBar.openFromComponent(ErrorSnackBar, {
+              data: {
+                messages: error.message
+              },
+              duration: 2000
+            });
+            return of(true);
+          })
+      );
+    } else {
+      return router.createUrlTree(['/selection-context']);
+    }
   } else {
     return true;
   }

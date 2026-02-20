@@ -22,40 +22,54 @@ export const homeTokenGuard: CanActivateFn = () => {
           userAuxService.setUser(response.user);
 
           return userProfileService.getMyContextOptions().pipe(
-            map(userProfileApiResponse => {
+            switchMap(userProfileApiResponse => {
               userAuxService.setContextOptions(userProfileApiResponse.contextOptions);
-              const modes: { type: string }[] = [];
+              const modes: { type: string, userProfileId: number }[] = [];
 
               if (userProfileApiResponse.contextOptions.superadmin) {
-                modes.push({ type: 'SUPERADMIN' });
+                modes.push({ type: 'SUPERADMIN', userProfileId: 0 });
               }
 
               if (userProfileApiResponse.contextOptions.client) {
-                modes.push({ type: 'CLIENT' });
+                modes.push({ type: 'CLIENT', userProfileId: 0 });
               }
 
               for (const company of userProfileApiResponse.contextOptions.companies) {
                 for (const profile of company.profiles) {
-                  modes.push({ type: profile.domain });
+                  modes.push({ type: profile.domain, userProfileId: profile.id });
                 }
               }
 
               if (modes.length === 1) {
-                if (modes[0].type === 'SUPERADMIN' || modes[0].type === 'ADMIN') {
-                  return true;
+                if (modes[0].type === 'OPERATOR' || modes[0].type === 'CLIENT') {
+                  return userProfileService.generateMyProfileToken(modes[0].type, modes[0].userProfileId).pipe(
+                    map(userProfileApiResponse => {
+                      localStorage.setItem('token', userProfileApiResponse.token);
+                      return true;
+                    })
+                  );
                 } else {
                   localStorage.removeItem('token');
                   snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
-                  return router.createUrlTree(['/login']);
+                  return of(router.createUrlTree(['/login']));
                 }
               } else {
-                return router.createUrlTree(['/selection-context']);
+                if (userAuxService.getUserType() === '') {
+                  return userProfileService.validateProfileToken().pipe(
+                    map(() => {
+                      return true;
+                    })
+                  );
+                } else {
+                  return of(true);
+                }
               }
             })
           );
         }),
         catchError((error: ErrorMessage) => {
           localStorage.removeItem('token');
+          userAuxService.signOut();
           snackBar.openFromComponent(ErrorSnackBar, {
             data: {
               messages: error.message
@@ -66,67 +80,50 @@ export const homeTokenGuard: CanActivateFn = () => {
         })
       );
     } else {
-      if (userAuxService.getContextOptions().superadmin === undefined) {
-        return userProfileService.getMyContextOptions().pipe(
-          map(userProfileApiResponse => {
-            userAuxService.setContextOptions(userProfileApiResponse.contextOptions);
-            const modes: { type: string }[] = [];
+      const contextOptions = userAuxService.getContextOptions();
+      const modes: { type: string, userProfileId: number }[] = [];
 
-            if (userProfileApiResponse.contextOptions.superadmin) {
-              modes.push({ type: 'SUPERADMIN' });
-            }
+      if (contextOptions.superadmin) {
+        modes.push({ type: 'SUPERADMIN', userProfileId: 0 });
+      }
 
-            if (userProfileApiResponse.contextOptions.client) {
-              modes.push({ type: 'CLIENT' });
-            }
+      if (contextOptions.client) {
+        modes.push({ type: 'CLIENT', userProfileId: 0 });
+      }
 
-            for (const company of userProfileApiResponse.contextOptions.companies) {
-              for (const profile of company.profiles) {
-                modes.push({ type: profile.domain });
-              }
-            }
-
-            if (modes.length === 1) {
-              if (modes[0].type === 'SUPERADMIN' || modes[0].type === 'ADMIN') {
-                return true;
-              } else {
-                localStorage.removeItem('token');
-                snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
-                return router.createUrlTree(['/login']);
-              }
-            } else {
-              return router.createUrlTree(['/selection-context']);
-            }
-          })
-        );
-      } else {
-        const contextOptions = userAuxService.getContextOptions();
-        const modes: { type: string }[] = [];
-
-        if (contextOptions.superadmin) {
-          modes.push({ type: 'SUPERADMIN' });
+      for (const company of contextOptions.companies) {
+        for (const profile of company.profiles) {
+          modes.push({ type: profile.domain, userProfileId: profile.id });
         }
+      }
 
-        if (contextOptions.client) {
-          modes.push({ type: 'CLIENT' });
-        }
-
-        for (const company of contextOptions.companies) {
-          for (const profile of company.profiles) {
-            modes.push({ type: profile.domain });
-          }
-        }
-
-        if (modes.length === 1) {
-          if (modes[0].type === 'SUPERADMIN' || modes[0].type === 'ADMIN') {
-            return true;
-          } else {
-            localStorage.removeItem('token');
-            snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
-            return router.createUrlTree(['/login']);
-          }
+      if (modes.length === 1) {
+        if (modes[0].type === 'OPERATOR' || modes[0].type === 'CLIENT') {
+          return true;
         } else {
-          return router.createUrlTree(['/selection-context']);
+          localStorage.removeItem('token');
+          snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
+          return router.createUrlTree(['/login']);
+        }
+      } else {
+        if (userAuxService.getUserType() === '') {
+          return userProfileService.validateProfileToken().pipe(
+            map(() => {
+              return true;
+            }),
+            catchError((error: ErrorMessage) => {
+              localStorage.removeItem('token');
+              snackBar.openFromComponent(ErrorSnackBar, {
+                data: {
+                  messages: error.message
+                },
+                duration: 2000
+              });
+              return of(router.createUrlTree(['/login']));
+            })
+          );
+        } else {
+          return true;
         }
       }
     }

@@ -23,4 +23,22 @@ export class UserProfileService extends BaseService<UserProfileApiResponse, User
       }
     }).pipe(catchError(this.handleError));
   }
+
+  generateMyProfileToken(type: string, userProfileId: number): Observable<UserProfileApiResponse> {
+    return this.http.get<UserProfileApiResponse>(`${this.basePath}/my-profile-token/${type}/${userProfileId}`, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    }).pipe(catchError(this.handleError));
+  }
+
+  validateProfileToken(): Observable<UserProfileApiResponse> {
+    return this.http.get<UserProfileApiResponse>(`${this.basePath}/validate-profile-token`, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    }).pipe(catchError(this.handleError));
+  }
 }
