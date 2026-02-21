@@ -7,11 +7,14 @@ import {HomePrincipal} from "./core/pages/home/home-principal/home-principal";
 import {SelectionContext} from "./security/pages/selection-context/selection-context";
 import {selectionContextTokenGuard} from "./security/guards/selection-context-token-guard";
 import {homeTokenGuard} from "./core/guards/home-token-guard";
+import {Redirect} from "./security/pages/redirect/redirect";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
 
   { path: 'selection-context', component: SelectionContext, canActivate: [selectionContextTokenGuard] },
+
+  { path: 'redirect/:token', component: Redirect, canActivate: [noTokenGuard] },
 
   {
     path: 'home/:role',

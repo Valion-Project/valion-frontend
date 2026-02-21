@@ -28,11 +28,13 @@ export class PageNotFound {
         error: () => {
           this.snackBar.dismiss();
           localStorage.removeItem('token');
+          this.userAuxService.signOut();
           this.router.navigate(['/login']).then();
         }
       });
     } else {
       localStorage.removeItem('token');
+      this.userAuxService.signOut();
       this.router.navigate(['/login']).then();
     }
   }

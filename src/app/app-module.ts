@@ -18,6 +18,8 @@ import { HomeOperator } from './core/pages/home/home-operator/home-operator';
 import { HomeClient } from './core/pages/home/home-client/home-client';
 import { SelectionContext } from './security/pages/selection-context/selection-context';
 import {MatCardModule} from "@angular/material/card";
+import { Redirect } from './security/pages/redirect/redirect';
+import {MatProgressSpinner} from "@angular/material/progress-spinner";
 
 @NgModule({
   declarations: [
@@ -28,7 +30,8 @@ import {MatCardModule} from "@angular/material/card";
     HomePrincipal,
     HomeOperator,
     HomeClient,
-    SelectionContext
+    SelectionContext,
+    Redirect
   ],
   imports: [
     BrowserModule,
@@ -40,6 +43,7 @@ import {MatCardModule} from "@angular/material/card";
     MatInputModule,
     FormsModule,
     MatCardModule,
+    MatProgressSpinner,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
