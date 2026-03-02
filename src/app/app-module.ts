@@ -20,6 +20,8 @@ import { SelectionContext } from './security/pages/selection-context/selection-c
 import {MatCardModule} from "@angular/material/card";
 import { Redirect } from './security/pages/redirect/redirect';
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import { QrScaner } from './pages/qr-scanner/qr-scanner';
+import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
 
 @NgModule({
   declarations: [
@@ -31,7 +33,8 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     HomeOperator,
     HomeClient,
     SelectionContext,
-    Redirect
+    Redirect,
+    QrScannerDialog
   ],
   imports: [
     BrowserModule,
@@ -44,6 +47,7 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     FormsModule,
     MatCardModule,
     MatProgressSpinner,
+    QrScaner
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

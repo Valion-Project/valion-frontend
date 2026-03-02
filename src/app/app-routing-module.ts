@@ -8,9 +8,26 @@ import {SelectionContext} from "./security/pages/selection-context/selection-con
 import {selectionContextTokenGuard} from "./security/guards/selection-context-token-guard";
 import {homeTokenGuard} from "./core/guards/home-token-guard";
 import {Redirect} from "./security/pages/redirect/redirect";
+import { WalletComponent } from './pages/wallet/wallet';
+import { ClientLayout } from './pages/client-layout/client-layout';
+import { QrDialog } from './pages/qr-dialog/qr-dialog';
+import { QRCodeComponent } from 'angularx-qrcode';
+import { QrScaner } from './pages/qr-scanner/qr-scanner';
+import { CashierLayout } from './pages/cashier-layout/cashier-layout';
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
+  
+  { path: 'client', component: ClientLayout,
+    children: [
+      { path: '', component: WalletComponent },
+    ]
+  },
+  { path: 'cashier', component: CashierLayout,
+    children: [
+      { path: '', component: QrScaner },
+    ]
+  },
 
   { path: 'selection-context', component: SelectionContext, canActivate: [selectionContextTokenGuard] },
 
