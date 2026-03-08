@@ -7,6 +7,7 @@ import {ErrorSnackBar} from "../../shared/pages/error-snack-bar/error-snack-bar"
 import {UserAuxService} from "../../shared/services/user-aux/user-aux.service";
 import {UserService} from "../services/user/user.service";
 import {UserProfileService} from "../services/user-profile/user-profile.service";
+import {BranchService} from "../services/branch/branch.service";
 
 export const homeTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -14,6 +15,7 @@ export const homeTokenGuard: CanActivateFn = () => {
   const userService = inject(UserService);
   const userProfileService = inject(UserProfileService);
   const userAuxService = inject(UserAuxService);
+  const branchService = inject(BranchService);
 
   if (localStorage.getItem('token')) {
     if (userAuxService.getUser().id === undefined) {
@@ -43,9 +45,28 @@ export const homeTokenGuard: CanActivateFn = () => {
               if (modes.length === 1) {
                 if (modes[0].type === 'OPERATOR' || modes[0].type === 'CLIENT') {
                   return userProfileService.generateMyProfileToken(modes[0].type, modes[0].userProfileId).pipe(
-                    map(userProfileApiResponse => {
+                    switchMap(userProfileApiResponse => {
                       localStorage.setItem('token', userProfileApiResponse.token);
-                      return true;
+                      if (userAuxService.getUserType() === '') {
+                        return userProfileService.validateProfileToken().pipe(
+                          switchMap((userProfileApiResponse) => {
+                            userAuxService.setUserType(userProfileApiResponse.type);
+                            userAuxService.setUserProfile(userProfileApiResponse.userProfile);
+                            if (userAuxService.getUserType() === 'OPERATOR') {
+                              return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                                map((branchApiResponse) => {
+                                  userAuxService.setBranch(branchApiResponse.branch);
+                                  return true;
+                                })
+                              );
+                            } else {
+                              return of(true);
+                            }
+                          })
+                        );
+                      } else {
+                        return of(true);
+                      }
                     })
                   );
                 } else {
@@ -56,8 +77,19 @@ export const homeTokenGuard: CanActivateFn = () => {
               } else {
                 if (userAuxService.getUserType() === '') {
                   return userProfileService.validateProfileToken().pipe(
-                    map(() => {
-                      return true;
+                    switchMap((userProfileApiResponse) => {
+                      userAuxService.setUserType(userProfileApiResponse.type);
+                      userAuxService.setUserProfile(userProfileApiResponse.userProfile);
+                      if (userAuxService.getUserType() === 'OPERATOR') {
+                        return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                          map((branchApiResponse) => {
+                            userAuxService.setBranch(branchApiResponse.branch);
+                            return true;
+                          })
+                        );
+                      } else {
+                        return of(true);
+                      }
                     })
                   );
                 } else {
@@ -99,7 +131,36 @@ export const homeTokenGuard: CanActivateFn = () => {
 
       if (modes.length === 1) {
         if (modes[0].type === 'OPERATOR' || modes[0].type === 'CLIENT') {
-          return true;
+          if (userAuxService.getUserType() === '') {
+            return userProfileService.validateProfileToken().pipe(
+              switchMap((userProfileApiResponse) => {
+                userAuxService.setUserType(userProfileApiResponse.type);
+                userAuxService.setUserProfile(userProfileApiResponse.userProfile);
+                if (userAuxService.getUserType() === 'OPERATOR') {
+                  return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                    map((branchApiResponse) => {
+                      userAuxService.setBranch(branchApiResponse.branch);
+                      return true;
+                    })
+                  );
+                } else {
+                  return of(true);
+                }
+              }),
+              catchError((error: ErrorMessage) => {
+                localStorage.removeItem('token');
+                snackBar.openFromComponent(ErrorSnackBar, {
+                  data: {
+                    messages: error.message
+                  },
+                  duration: 2000
+                });
+                return of(router.createUrlTree(['/login']));
+              })
+            );
+          } else {
+            return true;
+          }
         } else {
           localStorage.removeItem('token');
           snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
@@ -108,8 +169,19 @@ export const homeTokenGuard: CanActivateFn = () => {
       } else {
         if (userAuxService.getUserType() === '') {
           return userProfileService.validateProfileToken().pipe(
-            map(() => {
-              return true;
+            switchMap((userProfileApiResponse) => {
+              userAuxService.setUserType(userProfileApiResponse.type);
+              userAuxService.setUserProfile(userProfileApiResponse.userProfile);
+              if (userAuxService.getUserType() === 'OPERATOR') {
+                return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                  map((branchApiResponse) => {
+                    userAuxService.setBranch(branchApiResponse.branch);
+                    return true;
+                  })
+                );
+              } else {
+                return of(true);
+              }
             }),
             catchError((error: ErrorMessage) => {
               localStorage.removeItem('token');

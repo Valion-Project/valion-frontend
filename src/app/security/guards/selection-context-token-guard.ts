@@ -7,6 +7,7 @@ import {ErrorSnackBar} from "../../shared/pages/error-snack-bar/error-snack-bar"
 import {UserAuxService} from "../../shared/services/user-aux/user-aux.service";
 import {UserService} from "../../core/services/user/user.service";
 import {UserProfileService} from "../../core/services/user-profile/user-profile.service";
+import {BranchService} from "../../core/services/branch/branch.service";
 
 export const selectionContextTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -14,6 +15,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
   const userService = inject(UserService);
   const userProfileService = inject(UserProfileService);
   const userAuxService = inject(UserAuxService);
+  const branchService = inject(BranchService);
 
   if (localStorage.getItem('token')) {
     if (userAuxService.getUser().id === undefined) {
@@ -55,10 +57,19 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                 }
               } else {
                 return userProfileService.validateProfileToken().pipe(
-                  map((userProfileApiResponse) => {
+                  switchMap((userProfileApiResponse) => {
                     userAuxService.setUserType(userProfileApiResponse.type);
                     userAuxService.setUserProfile(userProfileApiResponse.userProfile);
-                    return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                    if (userAuxService.getUserType() === 'OPERATOR') {
+                      return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                        map((branchApiResponse) => {
+                          userAuxService.setBranch(branchApiResponse.branch);
+                          return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                        })
+                      );
+                    } else {
+                      return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                    }
                   }),
                   catchError(() => {
                     return of(true);
@@ -115,10 +126,19 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
               }
             } else {
               return userProfileService.validateProfileToken().pipe(
-                map((userProfileApiResponse) => {
+                switchMap((userProfileApiResponse) => {
                   userAuxService.setUserType(userProfileApiResponse.type);
                   userAuxService.setUserProfile(userProfileApiResponse.userProfile);
-                  return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                  if (userAuxService.getUserType() === 'OPERATOR') {
+                    return branchService.getById(userAuxService.getUserProfile().branchId).pipe(
+                      map((branchApiResponse) => {
+                        userAuxService.setBranch(branchApiResponse.branch);
+                        return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                      })
+                    );
+                  } else {
+                    return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                  }
                 }),
                 catchError(() => {
                   return of(true);
