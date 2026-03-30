@@ -30,6 +30,11 @@ import {MatIcon} from "@angular/material/icon";
 import {MatMenuModule} from "@angular/material/menu";
 import {MatListModule} from "@angular/material/list";
 import {MatTabsModule} from "@angular/material/tabs";
+import { ForgotPassword } from './security/pages/forgot-password/forgot-password';
+import {MatStepperModule} from "@angular/material/stepper";
+import {MatCheckbox} from "@angular/material/checkbox";
+import { Register } from './security/pages/register/register';
+import { VerifyAccount } from './security/pages/verify-account/verify-account';
 
 @NgModule({
   declarations: [
@@ -46,7 +51,10 @@ import {MatTabsModule} from "@angular/material/tabs";
     HomeRedirection,
     ProfilePrincipal,
     ProfileClient,
-    ProfileOperator
+    ProfileOperator,
+    ForgotPassword,
+    Register,
+    VerifyAccount
   ],
   imports: [
     BrowserModule,
@@ -63,7 +71,9 @@ import {MatTabsModule} from "@angular/material/tabs";
     MatIcon,
     MatMenuModule,
     MatListModule,
-    MatTabsModule
+    MatTabsModule,
+    MatStepperModule,
+    MatCheckbox
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

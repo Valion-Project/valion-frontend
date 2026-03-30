@@ -16,10 +16,16 @@ import {homeDefaultRedirectGuard} from "./core/guards/home-default-redirect-guar
 import {HomeRedirection} from "./core/pages/home-redirection/home-redirection";
 import {correctRoleGuard} from "./core/guards/correct-role-guard";
 import {ProfilePrincipal} from "./core/pages/profile/profile-principal/profile-principal";
+import {ForgotPassword} from "./security/pages/forgot-password/forgot-password";
+import {Register} from "./security/pages/register/register";
+import {VerifyAccount} from "./security/pages/verify-account/verify-account";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
-  
+  { path: 'register', component: Register, canActivate: [noTokenGuard] },
+  { path: 'account-verification/:token', component: VerifyAccount, canActivate: [noTokenGuard] },
+  { path: 'forgot-password', component: ForgotPassword, canActivate: [noTokenGuard] },
+
   { path: 'client', component: ClientLayout,
     children: [
       { path: '', component: WalletComponent },
