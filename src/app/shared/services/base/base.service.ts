@@ -31,4 +31,20 @@ export class BaseService<T, TM> {
       }
     }).pipe(catchError(this.handleError));
   }
+
+  getById(id: number): Observable<T> {
+    return this.http.get<T>(`${this.basePath}/id/${id}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    })
+  }
+
+  update(id: number, body: TM): Observable<T> {
+    return this.http.put<T>(`${this.basePath}/${id}`, body, {
+      headers: {
+        'Content-Type': 'application/json',
+      }
+    }).pipe(catchError(this.handleError));
+  }
 }

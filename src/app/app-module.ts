@@ -23,6 +23,13 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import { QrScaner } from './pages/qr-scanner/qr-scanner';
 import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
 import { HomeRedirection } from './core/pages/home-redirection/home-redirection';
+import { ProfilePrincipal } from './core/pages/profile/profile-principal/profile-principal';
+import { ProfileClient } from './core/pages/profile/profile-client/profile-client';
+import { ProfileOperator } from './core/pages/profile/profile-operator/profile-operator';
+import {MatIcon} from "@angular/material/icon";
+import {MatMenuModule} from "@angular/material/menu";
+import {MatListModule} from "@angular/material/list";
+import {MatTabsModule} from "@angular/material/tabs";
 
 @NgModule({
   declarations: [
@@ -36,7 +43,10 @@ import { HomeRedirection } from './core/pages/home-redirection/home-redirection'
     SelectionContext,
     Redirect,
     QrScannerDialog,
-    HomeRedirection
+    HomeRedirection,
+    ProfilePrincipal,
+    ProfileClient,
+    ProfileOperator
   ],
   imports: [
     BrowserModule,
@@ -49,7 +59,11 @@ import { HomeRedirection } from './core/pages/home-redirection/home-redirection'
     FormsModule,
     MatCardModule,
     MatProgressSpinner,
-    QrScaner
+    QrScaner,
+    MatIcon,
+    MatMenuModule,
+    MatListModule,
+    MatTabsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {UserDto} from "../../../core/models/user.dto";
 import {ContextOptions} from "../../../core/models/api-responses/user-profile-api-response";
 import {UserProfileDto} from "../../../core/models/user-profile.dto";
+import {BranchDto} from "../../../operator/models/branch.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +12,8 @@ export class UserAuxService {
   private contextOptions: ContextOptions = {} as ContextOptions;
   private userType: string = '';
   private userProfile: UserProfileDto = {} as UserProfileDto;
+
+  private branch: BranchDto = {} as BranchDto;
 
   setUser(user: UserDto) {
     this.user = user;
@@ -42,7 +45,12 @@ export class UserAuxService {
     return this.userProfile;
   }
 
-
+  setBranch(branch: BranchDto) {
+    this.branch = branch;
+  }
+  getBranch(): BranchDto {
+    return this.branch;
+  }
 
   getPermissions(): string[] {
     return this.userProfile.profile.profilePermissions.map(pp => pp.permission.name);
@@ -55,5 +63,15 @@ export class UserAuxService {
   signOut() {
     this.user = {} as UserDto;
     this.contextOptions = {} as ContextOptions;
+    this.userType = '';
+    this.userProfile = {} as UserProfileDto;
+    this.branch = {} as BranchDto;
+  }
+
+  partialSignOut() {
+    this.contextOptions = {} as ContextOptions;
+    this.userType = '';
+    this.userProfile = {} as UserProfileDto;
+    this.branch = {} as BranchDto;
   }
 }

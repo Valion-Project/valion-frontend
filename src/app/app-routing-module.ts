@@ -10,10 +10,12 @@ import {homeTokenGuard} from "./core/guards/home-token-guard";
 import {Redirect} from "./security/pages/redirect/redirect";
 import { WalletComponent } from './pages/wallet/wallet';
 import { ClientLayout } from './pages/client-layout/client-layout';
-import { QrDialog } from './pages/qr-dialog/qr-dialog';
-import { QRCodeComponent } from 'angularx-qrcode';
 import { QrScaner } from './pages/qr-scanner/qr-scanner';
 import { CashierLayout } from './pages/cashier-layout/cashier-layout';
+import {homeDefaultRedirectGuard} from "./core/guards/home-default-redirect-guard";
+import {HomeRedirection} from "./core/pages/home-redirection/home-redirection";
+import {correctRoleGuard} from "./core/guards/correct-role-guard";
+import {ProfilePrincipal} from "./core/pages/profile/profile-principal/profile-principal";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -37,7 +39,16 @@ const routes: Routes = [
     path: 'home/:role',
     component: HomePrincipal,
     canActivate: [homeTokenGuard],
-    children: []
+    children: [
+      { path: '', pathMatch: 'full', component: HomeRedirection, canActivate: [homeDefaultRedirectGuard] },
+      { path: 'profile', component: ProfilePrincipal, canActivate: [correctRoleGuard] },
+
+      //Client
+
+
+      //Operator
+
+    ]
   },
 
   { path: '', redirectTo: '/login', pathMatch: 'full' },
