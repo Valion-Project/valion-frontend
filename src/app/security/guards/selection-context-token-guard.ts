@@ -50,6 +50,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                   );
                 } else {
                   localStorage.removeItem('token');
+                  userAuxService.signOut();
                   snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
                   return of(router.createUrlTree(['/login']));
                 }
@@ -70,6 +71,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
         }),
         catchError((error: ErrorMessage) => {
           localStorage.removeItem('token');
+          userAuxService.signOut();
           snackBar.openFromComponent(ErrorSnackBar, {
             data: {
               messages: error.message
@@ -110,6 +112,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                 );
               } else {
                 localStorage.removeItem('token');
+                userAuxService.signOut();
                 snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
                 return of(router.createUrlTree(['/login']));
               }
@@ -128,6 +131,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
           }),
           catchError((error: ErrorMessage) => {
             localStorage.removeItem('token');
+            userAuxService.signOut();
             snackBar.openFromComponent(ErrorSnackBar, {
               data: {
                 messages: error.message
@@ -142,6 +146,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
       }
     }
   } else {
+    userAuxService.signOut();
     return router.createUrlTree(['/login']);
   }
 };

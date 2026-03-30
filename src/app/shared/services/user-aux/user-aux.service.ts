@@ -42,6 +42,16 @@ export class UserAuxService {
     return this.userProfile;
   }
 
+
+
+  getPermissions(): string[] {
+    return this.userProfile.profile.profilePermissions.map(pp => pp.permission.name);
+  }
+  hasAnyPermission(permissions: string[]): boolean {
+    const userPermissions = this.getPermissions();
+    return permissions.some(p => userPermissions.includes(p));
+  }
+
   signOut() {
     this.user = {} as UserDto;
     this.contextOptions = {} as ContextOptions;

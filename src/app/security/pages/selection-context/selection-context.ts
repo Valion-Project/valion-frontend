@@ -29,7 +29,7 @@ export class SelectionContext {
         next: (userProfileApiResponse) => {
           this.snackBar.dismiss();
           if (mode === 'SUPERADMIN') {
-            window.open(environment.peruAppUrl + "redirect/" + userProfileApiResponse.token);
+            window.open(environment.managementAppUrl + "redirect/" + userProfileApiResponse.token);
           } else if (mode === 'CLIENT') {
             localStorage.setItem('token', userProfileApiResponse.token);
             this.router.navigate(['/home', mode]).then();
@@ -50,7 +50,7 @@ export class SelectionContext {
         next: (userProfileApiResponse) => {
           this.snackBar.dismiss();
           if (mode === 'ADMIN') {
-            window.open(environment.peruAppUrl + "redirect/" + userProfileApiResponse.token);
+            window.open(environment.managementAppUrl + "redirect/" + userProfileApiResponse.token);
           } else if (mode === 'OPERATOR') {
             localStorage.setItem('token', userProfileApiResponse.token);
             this.router.navigate(['/home', mode]).then();

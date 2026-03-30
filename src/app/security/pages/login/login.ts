@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {ChangeDetectorRef, Component} from '@angular/core';
 import {LoginDto} from "../../models/login.dto";
 import {LoginService} from "../../services/login/login.service";
 import {MatSnackBar} from "@angular/material/snack-bar";
@@ -18,7 +18,7 @@ export class Login {
   login: LoginDto;
 
   constructor(private loginService: LoginService, private snackBar: MatSnackBar,
-              private router: Router) {
+              private router: Router, private cdr: ChangeDetectorRef) {
     this.login = {} as LoginDto;
   }
 
@@ -28,12 +28,14 @@ export class Login {
     this.loginService.create(this.login).subscribe({
       next: (loginApiResponse) => {
         this.loading = false;
+        this.cdr.detectChanges();
         this.snackBar.dismiss();
         localStorage.setItem('token', loginApiResponse.token);
         this.router.navigate(['/selection-context']).then();
       },
       error: (error: ErrorMessage) => {
         this.loading = false;
+        this.cdr.detectChanges();
         this.snackBar.openFromComponent(ErrorSnackBar, {
           data: {
             messages: error.message

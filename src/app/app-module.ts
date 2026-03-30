@@ -22,6 +22,7 @@ import { Redirect } from './security/pages/redirect/redirect';
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import { QrScaner } from './pages/qr-scanner/qr-scanner';
 import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
+import { HomeRedirection } from './core/pages/home-redirection/home-redirection';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
     HomeClient,
     SelectionContext,
     Redirect,
-    QrScannerDialog
+    QrScannerDialog,
+    HomeRedirection
   ],
   imports: [
     BrowserModule,

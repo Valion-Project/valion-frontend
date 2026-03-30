@@ -1,5 +1,5 @@
 export const environment = {
     production: true,
-    apiUrl: 'https://www.aurumtech.site/valion/api-gateway/',
+    apiUrl: 'https://www.valion.aurumtech.site/valion/',
     managementAppUrl: 'https://valion-management.web.app/'
 };
