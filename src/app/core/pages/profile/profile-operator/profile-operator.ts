@@ -9,6 +9,9 @@ import {CommunicationService} from "../../../../shared/services/communicacion/co
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {ErrorMessage} from "../../../../shared/models/error-message";
 import {ErrorSnackBar} from "../../../../shared/pages/error-snack-bar/error-snack-bar";
+import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
+import {CreateClientDialog} from "../../../dialogs/create-client-dialog/create-client-dialog";
+import {ClientDto} from "../../../models/client.dto";
 
 @Component({
   selector: 'app-profile-operator',
@@ -19,6 +22,8 @@ import {ErrorSnackBar} from "../../../../shared/pages/error-snack-bar/error-snac
 export class ProfileOperator {
   savingUser: boolean = false;
 
+  isClient: boolean;
+
   user: UserDto;
   userToUpdate: UserDto;
   company: CompanyDto;
@@ -27,7 +32,9 @@ export class ProfileOperator {
 
   constructor(private userService: UserService, private userAuxService: UserAuxService,
               private router: Router, private communicationService: CommunicationService,
-              private snackBar: MatSnackBar, private cdr: ChangeDetectorRef) {
+              private snackBar: MatSnackBar, private dialog: MatDialog,
+              private cdr: ChangeDetectorRef) {
+    this.isClient = this.userAuxService.getContextOptions().client;
     this.user = this.userAuxService.getUser();
     this.userToUpdate = {...this.user};
     this.company = this.userAuxService.getBranch().company;
@@ -83,6 +90,26 @@ export class ProfileOperator {
           },
           duration: 2000
         });
+      }
+    });
+  }
+
+  createClient() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      client: {
+        userId: this.user.id
+      }
+    };
+
+    const dialogRef = this.dialog.open(CreateClientDialog, dialogConfig);
+
+    dialogRef.afterClosed().subscribe((result: ClientDto) => {
+      if (result) {
+        this.userAuxService.getContextOptions().client = true;
+        this.isClient = true;
+        this.cdr.detectChanges();
       }
     });
   }

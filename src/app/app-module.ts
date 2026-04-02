@@ -35,6 +35,7 @@ import {MatStepperModule} from "@angular/material/stepper";
 import {MatCheckbox} from "@angular/material/checkbox";
 import { Register } from './security/pages/register/register';
 import { VerifyAccount } from './security/pages/verify-account/verify-account';
+import {CreateClientDialog} from "./core/dialogs/create-client-dialog/create-client-dialog";
 
 @NgModule({
   declarations: [
@@ -54,7 +55,8 @@ import { VerifyAccount } from './security/pages/verify-account/verify-account';
     ProfileOperator,
     ForgotPassword,
     Register,
-    VerifyAccount
+    VerifyAccount,
+    CreateClientDialog
   ],
   imports: [
     BrowserModule,
