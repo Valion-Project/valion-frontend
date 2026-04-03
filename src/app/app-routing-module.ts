@@ -5,7 +5,7 @@ import {noTokenGuard} from "./security/guards/no-token-guard";
 import {PageNotFound} from "./shared/pages/page-not-found/page-not-found";
 import {HomePrincipal} from "./core/pages/home/home-principal/home-principal";
 import {SelectionContext} from "./security/pages/selection-context/selection-context";
-import selectionContextTokenGuard from "./security/guards/selection-context-token-guard";
+import {selectionContextTokenGuard} from "./security/guards/selection-context-token-guard";
 import {homeTokenGuard} from "./core/guards/home-token-guard";
 import {Redirect} from "./security/pages/redirect/redirect";
 import { WalletComponent } from './pages/wallet/wallet';
