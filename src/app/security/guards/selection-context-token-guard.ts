@@ -10,7 +10,7 @@ import {UserProfileService} from "../../core/services/user-profile/user-profile.
 import {BranchService} from "../../operator/services/branch/branch.service";
 import {ClientService} from "../../core/services/client/client.service";
 
-const selectionContextTokenGuard: CanActivateFn = () => {
+export const selectionContextTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
   const snackBar = inject(MatSnackBar);
   const userService = inject(UserService);
@@ -182,4 +182,3 @@ const selectionContextTokenGuard: CanActivateFn = () => {
     return router.createUrlTree(['/login']);
   }
 };
-export default selectionContextTokenGuard
