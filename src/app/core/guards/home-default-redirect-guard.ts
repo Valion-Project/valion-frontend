@@ -9,7 +9,7 @@ export const homeDefaultRedirectGuard: CanActivateFn = (route) => {
   const roleParam = route.parent?.paramMap.get('role');
 
   if (roleParam === 'CLIENT') {
-    return router.createUrlTree(['/home', roleParam, 'manage-cards']);
+    return router.createUrlTree(['/home', roleParam, 'events-client']);
   } else if (roleParam === 'OPERATOR') {
     return router.createUrlTree(['/home', roleParam, 'profile']);
   } else {

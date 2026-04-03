@@ -11,5 +11,11 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     label: 'Perfil',
     icon: 'person',
     route: 'profile'
+  },
+  {
+    label: 'Eventos',
+    icon: 'assignment',
+    route: 'events-operator',
+    permissions: ['EVENTS_OPERATOR']
   }
 ];

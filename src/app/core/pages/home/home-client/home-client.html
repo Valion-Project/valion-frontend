@@ -12,6 +12,10 @@
                 <mat-icon>person</mat-icon>
                 <span>Perfil</span>
             </button>
+            <button matButton style="justify-content: flex-start" [routerLink]="['events-client']">
+                <mat-icon>assignment</mat-icon>
+                <span>Eventos</span>
+            </button>
         </div>
         <div style="margin: 12px;">
             <button matButton="filled" (click)="signOut()" style="background-color: #ff6464; width: 100%;">
@@ -28,6 +32,12 @@
                 <div style="display: flex; flex-direction: column; align-items: center;">
                     <mat-icon>person</mat-icon>
                     <span>Perfil</span>
+                </div>
+            </button>
+            <button matButton [routerLink]="['events-client']">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <mat-icon>assignment</mat-icon>
+                    <span>Eventos</span>
                 </div>
             </button>
         </div>

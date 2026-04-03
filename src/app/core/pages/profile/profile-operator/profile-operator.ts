@@ -99,7 +99,8 @@ export class ProfileOperator {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       client: {
-        userId: this.user.id
+        userId: this.user.id,
+        isInternal: true
       }
     };
 

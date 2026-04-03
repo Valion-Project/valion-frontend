@@ -3,6 +3,7 @@ import {UserDto} from "../../../core/models/user.dto";
 import {ContextOptions} from "../../../core/models/api-responses/user-profile-api-response";
 import {UserProfileDto} from "../../../core/models/user-profile.dto";
 import {BranchDto} from "../../../operator/models/branch.dto";
+import {ClientDto} from "../../../core/models/client.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,7 @@ export class UserAuxService {
   private userProfile: UserProfileDto = {} as UserProfileDto;
 
   private branch: BranchDto = {} as BranchDto;
+  private client: ClientDto = {} as ClientDto;
 
   setUser(user: UserDto) {
     this.user = user;
@@ -52,6 +54,13 @@ export class UserAuxService {
     return this.branch;
   }
 
+  setClient(client: ClientDto) {
+    this.client = client;
+  }
+  getClient(): ClientDto {
+    return this.client;
+  }
+
   getPermissions(): string[] {
     return this.userProfile.profile.profilePermissions.map(pp => pp.permission.name);
   }
@@ -66,6 +75,7 @@ export class UserAuxService {
     this.userType = '';
     this.userProfile = {} as UserProfileDto;
     this.branch = {} as BranchDto;
+    this.client = {} as ClientDto;
   }
 
   partialSignOut() {
@@ -73,5 +83,6 @@ export class UserAuxService {
     this.userType = '';
     this.userProfile = {} as UserProfileDto;
     this.branch = {} as BranchDto;
+    this.client = {} as ClientDto;
   }
 }

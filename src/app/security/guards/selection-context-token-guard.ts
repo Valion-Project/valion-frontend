@@ -8,14 +8,16 @@ import {UserAuxService} from "../../shared/services/user-aux/user-aux.service";
 import {UserService} from "../../core/services/user/user.service";
 import {UserProfileService} from "../../core/services/user-profile/user-profile.service";
 import {BranchService} from "../../operator/services/branch/branch.service";
+import {ClientService} from "../../core/services/client/client.service";
 
-export const selectionContextTokenGuard: CanActivateFn = () => {
+const selectionContextTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
   const snackBar = inject(MatSnackBar);
   const userService = inject(UserService);
   const userProfileService = inject(UserProfileService);
   const userAuxService = inject(UserAuxService);
   const branchService = inject(BranchService);
+  const clientService = inject(ClientService)
 
   if (localStorage.getItem('token')) {
     if (userAuxService.getUser().id === undefined) {
@@ -69,7 +71,12 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                         })
                       );
                     } else {
-                      return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                      return clientService.getObject().pipe(
+                        map((clientApiResponse) => {
+                          userAuxService.setClient(clientApiResponse.client);
+                          return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                        })
+                      );
                     }
                   }),
                   catchError(() => {
@@ -140,7 +147,12 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                       })
                     );
                   } else {
-                    return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                    return clientService.getObject().pipe(
+                      map((clientApiResponse) => {
+                        userAuxService.setClient(clientApiResponse.client);
+                        return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                      })
+                    );
                   }
                 }),
                 catchError(() => {
@@ -170,3 +182,4 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
     return router.createUrlTree(['/login']);
   }
 };
+export default selectionContextTokenGuard

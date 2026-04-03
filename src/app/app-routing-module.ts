@@ -5,7 +5,7 @@ import {noTokenGuard} from "./security/guards/no-token-guard";
 import {PageNotFound} from "./shared/pages/page-not-found/page-not-found";
 import {HomePrincipal} from "./core/pages/home/home-principal/home-principal";
 import {SelectionContext} from "./security/pages/selection-context/selection-context";
-import {selectionContextTokenGuard} from "./security/guards/selection-context-token-guard";
+import selectionContextTokenGuard from "./security/guards/selection-context-token-guard";
 import {homeTokenGuard} from "./core/guards/home-token-guard";
 import {Redirect} from "./security/pages/redirect/redirect";
 import { WalletComponent } from './pages/wallet/wallet';
@@ -19,6 +19,11 @@ import {ProfilePrincipal} from "./core/pages/profile/profile-principal/profile-p
 import {ForgotPassword} from "./security/pages/forgot-password/forgot-password";
 import {Register} from "./security/pages/register/register";
 import {VerifyAccount} from "./security/pages/verify-account/verify-account";
+import {EventsOperator} from "./operator/pages/events-operator/events-operator";
+import {permissionGuard} from "./core/guards/permission-guard";
+import {operatorRoleGuard} from "./operator/guards/operator-role-guard";
+import {EventsClient} from "./client/pages/events-client/events-client";
+import {clientRoleGuard} from "./client/guards/client-role-guard";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -50,10 +55,10 @@ const routes: Routes = [
       { path: 'profile', component: ProfilePrincipal, canActivate: [correctRoleGuard] },
 
       //Client
-
+      { path: 'events-client', component: EventsClient, canActivate: [correctRoleGuard, clientRoleGuard, permissionGuard] },
 
       //Operator
-
+      { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },
     ]
   },
 

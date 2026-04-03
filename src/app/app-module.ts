@@ -36,6 +36,10 @@ import {MatCheckbox} from "@angular/material/checkbox";
 import { Register } from './security/pages/register/register';
 import { VerifyAccount } from './security/pages/verify-account/verify-account';
 import {CreateClientDialog} from "./core/dialogs/create-client-dialog/create-client-dialog";
+import { EventsOperator } from './operator/pages/events-operator/events-operator';
+import { EventsClient } from './client/pages/events-client/events-client';
+import {MatTableModule} from "@angular/material/table";
+import {MatDialogModule} from "@angular/material/dialog";
 
 @NgModule({
   declarations: [
@@ -56,7 +60,9 @@ import {CreateClientDialog} from "./core/dialogs/create-client-dialog/create-cli
     ForgotPassword,
     Register,
     VerifyAccount,
-    CreateClientDialog
+    CreateClientDialog,
+    EventsOperator,
+    EventsClient
   ],
   imports: [
     BrowserModule,
@@ -75,7 +81,9 @@ import {CreateClientDialog} from "./core/dialogs/create-client-dialog/create-cli
     MatListModule,
     MatTabsModule,
     MatStepperModule,
-    MatCheckbox
+    MatCheckbox,
+    MatTableModule,
+    MatDialogModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
