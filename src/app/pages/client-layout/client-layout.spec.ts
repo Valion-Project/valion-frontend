@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { HomeOperator } from './home-operator';
+import { ClientLayout } from './client-layout';
 
-describe('HomeOperator', () => {
-  let component: HomeOperator;
-  let fixture: ComponentFixture<HomeOperator>;
+describe('ClientLayout', () => {
+  let component: ClientLayout;
+  let fixture: ComponentFixture<ClientLayout>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [HomeOperator]
+      declarations: [ClientLayout]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(HomeOperator);
+    fixture = TestBed.createComponent(ClientLayout);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

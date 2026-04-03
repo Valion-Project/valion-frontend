@@ -1,0 +1,31 @@
+<div class="wallet-container">
+  <div style="display: flex; flex-direction: row; justify-content: space-between;">
+    <span class="wallet-label">
+      Mis tarjetas
+    </span>
+    <button matMiniFab class="qr-button" (click)="openDialog()">
+        <mat-icon>qr_code_scanner</mat-icon>
+    </button>
+  </div>
+  <span class="wallet-descripcion">
+    Gestiona tus puntos y niveles de lealtad en un solo lugar.
+  </span>
+  <div class="cards">
+  <div 
+    *ngFor="let card of cards; let i = index" 
+    class="card" 
+    [style.top.px]="i * 75" 
+    [style.z-index]="i"
+    [ngStyle]="{'background-color': card.color}">
+    
+    <div class="card-content">
+      <div class="card-visible">
+        <img [src]=card.logo alt="logo" class="card-logo">
+        <span class="card-label">{{ card.label }}</span>
+      </div>
+      <span class="card-balance">{{ card.points }} pts</span>
+    </div>
+    
+  </div>
+  </div>
+</div>

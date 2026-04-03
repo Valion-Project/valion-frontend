@@ -1,0 +1,18 @@
+<button class="hamburger-btn" (click)="toggleSidenav()">
+  <i class="material-icons">{{ isCollapsed ? 'close' : 'menu' }}</i>
+</button>
+
+<div class="sidenav-overlay" *ngIf="isCollapsed" (click)="toggleSidenav()"></div>
+
+<nav class="sidenav" [class.open]="isCollapsed">
+  <div class="sidenav-header">
+    <h3>Valion App</h3>
+  </div>
+  
+  <ul class="nav-list">
+    <li class="nav-item" (click)="toggleSidenav()" routerLink="/wallet">
+      <i class="material-icons">account_balance_wallet</i>
+      <span>Mi Wallet</span>
+    </li>
+    </ul>
+</nav>

@@ -1,0 +1,13 @@
+<div style="height: 100%;">
+    @switch (role) {
+        @case ('CLIENT') {
+            <app-profile-client></app-profile-client>
+        }
+        @case ('OPERATOR') {
+            <app-profile-operator></app-profile-operator>
+        }
+        @default {
+            <app-page-not-found [injected]="true"></app-page-not-found>
+        }
+    }
+</div>

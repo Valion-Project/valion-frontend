@@ -7,7 +7,8 @@ import {ErrorSnackBar} from "../../shared/pages/error-snack-bar/error-snack-bar"
 import {UserAuxService} from "../../shared/services/user-aux/user-aux.service";
 import {UserService} from "../../core/services/user/user.service";
 import {UserProfileService} from "../../core/services/user-profile/user-profile.service";
-import {BranchService} from "../../core/services/branch/branch.service";
+import {BranchService} from "../../operator/services/branch/branch.service";
+import {ClientService} from "../../core/services/client/client.service";
 
 export const selectionContextTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -16,6 +17,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
   const userProfileService = inject(UserProfileService);
   const userAuxService = inject(UserAuxService);
   const branchService = inject(BranchService);
+  const clientService = inject(ClientService)
 
   if (localStorage.getItem('token')) {
     if (userAuxService.getUser().id === undefined) {
@@ -52,6 +54,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                   );
                 } else {
                   localStorage.removeItem('token');
+                  userAuxService.signOut();
                   snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
                   return of(router.createUrlTree(['/login']));
                 }
@@ -68,7 +71,12 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                         })
                       );
                     } else {
-                      return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                      return clientService.getObject().pipe(
+                        map((clientApiResponse) => {
+                          userAuxService.setClient(clientApiResponse.client);
+                          return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                        })
+                      );
                     }
                   }),
                   catchError(() => {
@@ -81,6 +89,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
         }),
         catchError((error: ErrorMessage) => {
           localStorage.removeItem('token');
+          userAuxService.signOut();
           snackBar.openFromComponent(ErrorSnackBar, {
             data: {
               messages: error.message
@@ -121,6 +130,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                 );
               } else {
                 localStorage.removeItem('token');
+                userAuxService.signOut();
                 snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
                 return of(router.createUrlTree(['/login']));
               }
@@ -137,7 +147,12 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
                       })
                     );
                   } else {
-                    return of(router.createUrlTree(['/home', userProfileApiResponse.type]));
+                    return clientService.getObject().pipe(
+                      map((clientApiResponse) => {
+                        userAuxService.setClient(clientApiResponse.client);
+                        return router.createUrlTree(['/home', userProfileApiResponse.type]);
+                      })
+                    );
                   }
                 }),
                 catchError(() => {
@@ -148,6 +163,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
           }),
           catchError((error: ErrorMessage) => {
             localStorage.removeItem('token');
+            userAuxService.signOut();
             snackBar.openFromComponent(ErrorSnackBar, {
               data: {
                 messages: error.message
@@ -162,6 +178,7 @@ export const selectionContextTokenGuard: CanActivateFn = () => {
       }
     }
   } else {
+    userAuxService.signOut();
     return router.createUrlTree(['/login']);
   }
 };

@@ -22,6 +22,7 @@ export const noTokenGuard: CanActivateFn = () => {
           }),
           catchError((error: ErrorMessage) => {
             localStorage.removeItem('token');
+            userAuxService.signOut();
             snackBar.openFromComponent(ErrorSnackBar, {
               data: {
                 messages: error.message

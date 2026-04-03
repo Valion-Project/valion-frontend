@@ -1,0 +1,51 @@
+.sidenav {
+  height: 100vh;
+  width: 250px;
+  background-color: #1a1a1a;
+  color: white;
+  transition: width 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidenav.collapsed {
+  width: 70px;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: white;
+  padding: 20px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 23px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap; 
+}
+
+.nav-item:hover {
+  background-color: #333;
+}
+
+.nav-item i {
+  margin-right: 20px;
+}
+
+.nav-item.active {
+  border-left: 4px solid #d81b60;
+  background-color: #262626;
+}

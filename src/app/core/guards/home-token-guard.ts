@@ -7,7 +7,8 @@ import {ErrorSnackBar} from "../../shared/pages/error-snack-bar/error-snack-bar"
 import {UserAuxService} from "../../shared/services/user-aux/user-aux.service";
 import {UserService} from "../services/user/user.service";
 import {UserProfileService} from "../services/user-profile/user-profile.service";
-import {BranchService} from "../services/branch/branch.service";
+import {BranchService} from "../../operator/services/branch/branch.service";
+import {ClientService} from "../services/client/client.service";
 
 export const homeTokenGuard: CanActivateFn = () => {
   const router = inject(Router);
@@ -16,6 +17,7 @@ export const homeTokenGuard: CanActivateFn = () => {
   const userProfileService = inject(UserProfileService);
   const userAuxService = inject(UserAuxService);
   const branchService = inject(BranchService);
+  const clientService = inject(ClientService)
 
   if (localStorage.getItem('token')) {
     if (userAuxService.getUser().id === undefined) {
@@ -60,7 +62,12 @@ export const homeTokenGuard: CanActivateFn = () => {
                                 })
                               );
                             } else {
-                              return of(true);
+                              return clientService.getObject().pipe(
+                                map((clientApiResponse) => {
+                                  userAuxService.setClient(clientApiResponse.client);
+                                  return true;
+                                })
+                              );
                             }
                           })
                         );
@@ -71,6 +78,7 @@ export const homeTokenGuard: CanActivateFn = () => {
                   );
                 } else {
                   localStorage.removeItem('token');
+                  userAuxService.signOut();
                   snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
                   return of(router.createUrlTree(['/login']));
                 }
@@ -88,7 +96,12 @@ export const homeTokenGuard: CanActivateFn = () => {
                           })
                         );
                       } else {
-                        return of(true);
+                        return clientService.getObject().pipe(
+                          map((clientApiResponse) => {
+                            userAuxService.setClient(clientApiResponse.client);
+                            return true;
+                          })
+                        );
                       }
                     })
                   );
@@ -144,11 +157,17 @@ export const homeTokenGuard: CanActivateFn = () => {
                     })
                   );
                 } else {
-                  return of(true);
+                  return clientService.getObject().pipe(
+                    map((clientApiResponse) => {
+                      userAuxService.setClient(clientApiResponse.client);
+                      return true;
+                    })
+                  );
                 }
               }),
               catchError((error: ErrorMessage) => {
                 localStorage.removeItem('token');
+                userAuxService.signOut();
                 snackBar.openFromComponent(ErrorSnackBar, {
                   data: {
                     messages: error.message
@@ -163,6 +182,7 @@ export const homeTokenGuard: CanActivateFn = () => {
           }
         } else {
           localStorage.removeItem('token');
+          userAuxService.signOut();
           snackBar.open('No tienes permiso para ingresar', 'Entendido', { duration: 2000 });
           return router.createUrlTree(['/login']);
         }
@@ -180,11 +200,17 @@ export const homeTokenGuard: CanActivateFn = () => {
                   })
                 );
               } else {
-                return of(true);
+                return clientService.getObject().pipe(
+                  map((clientApiResponse) => {
+                    userAuxService.setClient(clientApiResponse.client);
+                    return true;
+                  })
+                );
               }
             }),
             catchError((error: ErrorMessage) => {
               localStorage.removeItem('token');
+              userAuxService.signOut();
               snackBar.openFromComponent(ErrorSnackBar, {
                 data: {
                   messages: error.message
@@ -200,6 +226,7 @@ export const homeTokenGuard: CanActivateFn = () => {
       }
     }
   } else {
+    userAuxService.signOut();
     return router.createUrlTree(['/login']);
   }
 };

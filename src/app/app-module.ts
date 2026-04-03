@@ -20,6 +20,26 @@ import { SelectionContext } from './security/pages/selection-context/selection-c
 import {MatCardModule} from "@angular/material/card";
 import { Redirect } from './security/pages/redirect/redirect';
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
+import { QrScaner } from './pages/qr-scanner/qr-scanner';
+import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
+import { HomeRedirection } from './core/pages/home-redirection/home-redirection';
+import { ProfilePrincipal } from './core/pages/profile/profile-principal/profile-principal';
+import { ProfileClient } from './core/pages/profile/profile-client/profile-client';
+import { ProfileOperator } from './core/pages/profile/profile-operator/profile-operator';
+import {MatIcon} from "@angular/material/icon";
+import {MatMenuModule} from "@angular/material/menu";
+import {MatListModule} from "@angular/material/list";
+import {MatTabsModule} from "@angular/material/tabs";
+import { ForgotPassword } from './security/pages/forgot-password/forgot-password';
+import {MatStepperModule} from "@angular/material/stepper";
+import {MatCheckbox} from "@angular/material/checkbox";
+import { Register } from './security/pages/register/register';
+import { VerifyAccount } from './security/pages/verify-account/verify-account';
+import {CreateClientDialog} from "./core/dialogs/create-client-dialog/create-client-dialog";
+import { EventsOperator } from './operator/pages/events-operator/events-operator';
+import { EventsClient } from './client/pages/events-client/events-client';
+import {MatTableModule} from "@angular/material/table";
+import {MatDialogModule} from "@angular/material/dialog";
 
 @NgModule({
   declarations: [
@@ -31,7 +51,18 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     HomeOperator,
     HomeClient,
     SelectionContext,
-    Redirect
+    Redirect,
+    QrScannerDialog,
+    HomeRedirection,
+    ProfilePrincipal,
+    ProfileClient,
+    ProfileOperator,
+    ForgotPassword,
+    Register,
+    VerifyAccount,
+    CreateClientDialog,
+    EventsOperator,
+    EventsClient
   ],
   imports: [
     BrowserModule,
@@ -44,6 +75,15 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
     FormsModule,
     MatCardModule,
     MatProgressSpinner,
+    QrScaner,
+    MatIcon,
+    MatMenuModule,
+    MatListModule,
+    MatTabsModule,
+    MatStepperModule,
+    MatCheckbox,
+    MatTableModule,
+    MatDialogModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

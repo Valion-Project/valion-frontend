@@ -1,0 +1,109 @@
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+    <mat-card style="margin-top: 10px">
+        <mat-card-header style="display: flex; align-items: center;">
+            <div mat-card-avatar style="display: flex; justify-content: center; align-items: center; margin: 0">
+                <mat-icon>person</mat-icon>
+            </div>
+            <mat-card-title>{{ user.name }} {{ user.lastName }}</mat-card-title>
+            <button matIconButton [matMenuTriggerFor]="menu">
+                <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="changeProfile()">
+                    <span>Cambiar de perfil</span>
+                </button>
+                @if (!isClient) {
+                    <button mat-menu-item (click)="createClient()">
+                        <span>Convertirme en cliente</span>
+                    </button>
+                }
+            </mat-menu>
+        </mat-card-header>
+        <mat-card-content>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <mat-icon>email</mat-icon>
+                    <span>{{ user.email }}</span>
+                </div>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <mat-tab-group style="width: 90%;" mat-stretch-tabs="false">
+        <mat-tab label="Usuario">
+            <div class="tab-content">
+                <mat-card style="padding: 10px">
+                    <mat-card-title>Información de usuario</mat-card-title>
+                    <mat-divider></mat-divider>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px;">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Nombre</mat-label>
+                            <input matInput [(ngModel)]="userToUpdate.name"/>
+                        </mat-form-field>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Apellido</mat-label>
+                            <input matInput [(ngModel)]="userToUpdate.lastName"/>
+                        </mat-form-field>
+                        <div style="display: flex; align-items: center; gap: 16px">
+                            <button matButton="filled" [disabled]="savingUser" (click)="onUpdateUser()">
+                                <mat-icon>save</mat-icon>
+                                <span>Guardar</span>
+                            </button>
+                            @if (savingUser) {
+                                <mat-progress-spinner diameter="24" mode="indeterminate"></mat-progress-spinner>
+                            }
+                        </div>
+                    </div>
+                </mat-card>
+                <mat-card style="padding: 10px">
+                    <mat-card-title>Detalles</mat-card-title>
+                    <mat-divider></mat-divider>
+                    <mat-list>
+                        <mat-list-item>
+                            <mat-icon matListItemIcon>badge</mat-icon>
+                            <div matListItemTitle>Perfil</div>
+                            <div matListItemLine>{{ userProfile.profile.name }}</div>
+                        </mat-list-item>
+                        <mat-divider></mat-divider>
+                        @for (profilePermission of userProfile.profile.profilePermissions; track profilePermission.id) {
+                            <mat-list-item>
+                                <mat-icon matListItemIcon>vpn_key</mat-icon>
+                                <div matListItemTitle>{{ profilePermission.permission.name }}</div>
+                                <div matListItemLine>{{ profilePermission.permission.description }}</div>
+                            </mat-list-item>
+                        }
+                    </mat-list>
+                </mat-card>
+            </div>
+        </mat-tab>
+        <mat-tab label="Empresa">
+            <div class="tab-content">
+                <mat-card style="padding: 10px">
+                    <mat-card-title>Información de la empresa</mat-card-title>
+                    <mat-divider></mat-divider>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 15px;">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Nombre de la empresa</mat-label>
+                            <input matInput disabled [(ngModel)]="company.name"/>
+                        </mat-form-field>
+                    </div>
+                </mat-card>
+                <mat-card style="padding: 10px">
+                    <mat-card-title>Detalles</mat-card-title>
+                    <mat-divider></mat-divider>
+                    <mat-list>
+                        <mat-list-item>
+                            <mat-icon matListItemIcon>tag</mat-icon>
+                            <div matListItemTitle>ID</div>
+                            <div matListItemLine>{{ company.id }}</div>
+                        </mat-list-item>
+                    </mat-list>
+                </mat-card>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+    <div class="sign-out-container">
+        <button matButton="filled" (click)="signOut()" style="background-color: #ff6464;">
+            Cerrar sesión
+        </button>
+    </div>
+</div>

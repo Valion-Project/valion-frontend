@@ -1,1 +1,45 @@
-<p>home-client works!</p>
+<div class="container">
+    <div class="client-layout-desktop" style="background: #ffffff;">
+        <div style="padding: 16px; display: flex; gap: 12px;">
+            <mat-icon style="width: 40px; height: 40px; font-size: 40px; color: #c2185b;">account_circle</mat-icon>
+            <div style="display: flex; flex-direction: column;">
+                <span>Super Admin</span>
+                <small>{{ user.name + ' ' + user.lastName }}</small>
+            </div>
+        </div>
+        <div style="flex: 1; padding: 8px; display: flex; flex-direction: column; gap: 8px;">
+            <button matButton style="justify-content: flex-start" [routerLink]="['profile']">
+                <mat-icon>person</mat-icon>
+                <span>Perfil</span>
+            </button>
+            <button matButton style="justify-content: flex-start" [routerLink]="['events-client']">
+                <mat-icon>assignment</mat-icon>
+                <span>Eventos</span>
+            </button>
+        </div>
+        <div style="margin: 12px;">
+            <button matButton="filled" (click)="signOut()" style="background-color: #ff6464; width: 100%;">
+                Cerrar sesión
+            </button>
+        </div>
+    </div>
+    <div style="flex: 1">
+        <router-outlet></router-outlet>
+    </div>
+    <div class="client-layout-mobile" style="background: #ffffff;">
+        <div style="display: flex; margin: 10px 0;">
+            <button matButton [routerLink]="['profile']">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <mat-icon>person</mat-icon>
+                    <span>Perfil</span>
+                </div>
+            </button>
+            <button matButton [routerLink]="['events-client']">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <mat-icon>assignment</mat-icon>
+                    <span>Eventos</span>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>

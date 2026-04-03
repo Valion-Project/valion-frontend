@@ -11,5 +11,11 @@
     <button matButton="filled" (click)="onLogin()" [disabled]="loading">
         Iniciar Sesión
     </button>
+    <button matButton [routerLink]="['/forgot-password']" [disabled]="loading">
+        Olvidé mi contraseña
+    </button>
+    <button matButton [routerLink]="['/register']" [disabled]="loading">
+        Registrarse
+    </button>
     <span>Versión 0.0.0</span>
 </div>
