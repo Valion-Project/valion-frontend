@@ -1,9 +1,24 @@
-<div style="height: 350px; background-color: white;">
-  <div class="qrcode">
-    <qrcode 
-    [qrdata]="'{codigo: data}'"
-    [width]="180"
-    [errorCorrectionLevel]="'M'">
-    </qrcode>
+<div class="qr-container">
+
+  <span class="qr-title">
+    Muestra este código en caja para sumar o canjear puntos.
+  </span>
+
+  <div class="qr-card">
+
+    <div class="qr-inner">
+      <qrcode 
+        [qrdata]="qrValue"
+        [width]="160"
+        [errorCorrectionLevel]="'M'">
+      </qrcode>
+    </div>
+
+    <div class="qr-status">
+      <mat-icon>verified</mat-icon>
+      <span>CÓDIGO VÁLIDO DE CLIENTE</span>
+    </div>
+
   </div>
+
 </div>
