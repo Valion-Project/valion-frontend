@@ -24,6 +24,8 @@ import {permissionGuard} from "./core/guards/permission-guard";
 import {operatorRoleGuard} from "./operator/guards/operator-role-guard";
 import {EventsClient} from "./client/pages/events-client/events-client";
 import {clientRoleGuard} from "./client/guards/client-role-guard";
+import { Profile } from './pages/profile/profile';
+import { Explore } from './pages/explore/explore';
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -34,6 +36,9 @@ const routes: Routes = [
   { path: 'client', component: ClientLayout,
     children: [
       { path: '', component: WalletComponent },
+      { path: 'wallet', component: WalletComponent },
+      { path: 'profile', component: Profile },
+      { path: 'explorar', component: Explore },
     ]
   },
   { path: 'cashier', component: CashierLayout,
