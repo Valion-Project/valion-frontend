@@ -21,7 +21,6 @@ import {MatCardModule} from "@angular/material/card";
 import { Redirect } from './security/pages/redirect/redirect';
 import {MatProgressSpinner} from "@angular/material/progress-spinner";
 import { QrScaner } from './pages/qr-scanner/qr-scanner';
-import { QrScannerDialog } from './pages/qr-scanner-dialog/qr-scanner-dialog';
 import { HomeRedirection } from './core/pages/home-redirection/home-redirection';
 import { ProfilePrincipal } from './core/pages/profile/profile-principal/profile-principal';
 import { ProfileClient } from './core/pages/profile/profile-client/profile-client';
@@ -52,7 +51,6 @@ import {MatDialogModule} from "@angular/material/dialog";
     HomeClient,
     SelectionContext,
     Redirect,
-    QrScannerDialog,
     HomeRedirection,
     ProfilePrincipal,
     ProfileClient,

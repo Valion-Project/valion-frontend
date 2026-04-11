@@ -5,7 +5,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
 import { QrDialog } from '../qr-dialog/qr-dialog';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
-import { TransactionDto } from '../../shared/models/TransactionDto';
 
 @Component({
   selector: 'app-wallet',
@@ -22,7 +21,7 @@ export class WalletComponent {
 
   displayedColumns: string[] = ['business', 'date', 'description', 'points'];
 
-  dataSource = new MatTableDataSource<TransactionDto>([
+  dataSource = new MatTableDataSource<any>([
     {
       business: 'Coffee Hub',
       icon: 'local_cafe',

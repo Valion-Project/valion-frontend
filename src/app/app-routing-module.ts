@@ -11,7 +11,6 @@ import {Redirect} from "./security/pages/redirect/redirect";
 import { WalletComponent } from './pages/wallet/wallet';
 import { ClientLayout } from './pages/client-layout/client-layout';
 import { QrScaner } from './pages/qr-scanner/qr-scanner';
-import { CashierLayout } from './pages/cashier-layout/cashier-layout';
 import {homeDefaultRedirectGuard} from "./core/guards/home-default-redirect-guard";
 import {HomeRedirection} from "./core/pages/home-redirection/home-redirection";
 import {correctRoleGuard} from "./core/guards/correct-role-guard";
@@ -24,7 +23,6 @@ import {permissionGuard} from "./core/guards/permission-guard";
 import {operatorRoleGuard} from "./operator/guards/operator-role-guard";
 import {EventsClient} from "./client/pages/events-client/events-client";
 import {clientRoleGuard} from "./client/guards/client-role-guard";
-import { Profile } from './pages/profile/profile';
 import { Explore } from './pages/explore/explore';
 
 const routes: Routes = [
@@ -35,17 +33,12 @@ const routes: Routes = [
 
   { path: 'client', component: ClientLayout,
     children: [
-      { path: '', component: WalletComponent },
       { path: 'wallet', component: WalletComponent },
-      { path: 'profile', component: Profile },
       { path: 'explorar', component: Explore },
+      { path: '', redirectTo: 'wallet', pathMatch: 'full' },
     ]
   },
-  { path: 'cashier', component: CashierLayout,
-    children: [
-      { path: '', component: QrScaner },
-    ]
-  },
+  { path: 'cashier', component: QrScaner },
 
   { path: 'selection-context', component: SelectionContext, canActivate: [selectionContextTokenGuard] },
 
