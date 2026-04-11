@@ -1,0 +1,37 @@
+<div style="display: flex; flex-direction: column; height: 100%;">
+    <mat-card style="background: #ffffff; margin: 10px">
+        <mat-card-header>
+            <mat-card-title>Generar onboarding</mat-card-title>
+            <mat-card-subtitle>
+                Crea un QR para registrar nuevos clientes
+            </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                    <mat-label>Programa de fidelización</mat-label>
+                    <mat-select [(ngModel)]="loyaltyProgramId" name="program">
+                        @for (companyProgram of companyPrograms; track companyProgram.id) {
+                            <mat-option [value]="companyProgram.loyaltyProgram.id">
+                                {{ companyProgram.loyaltyProgram.name }}
+                            </mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                    <mat-label>Cantidad</mat-label>
+                    <input matInput type="number" [(ngModel)]="quantity"/>
+                </mat-form-field>
+                <button matButton="filled" (click)="generateSession()">
+                    Generar QR
+                </button>
+                @if (qrUrl) {
+                    <h3 style="margin: 0">Escanea este código</h3>
+                        <img [src]="qrUrl" alt="QR Code" style="width: 200px; height: 200px;"/>
+                    <p style="margin: 0">Este cliente recibirá <strong>{{ quantity }}</strong> puntos</p>
+                    <p style="margin: 0">Expira en 5 minutos</p>
+                }
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

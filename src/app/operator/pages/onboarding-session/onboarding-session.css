@@ -1,0 +1,9 @@
+.input {
+    width: 25%;
+}
+
+@media (max-width: 767px) {
+    .input {
+        width: 100%;
+    }
+}

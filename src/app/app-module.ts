@@ -39,6 +39,10 @@ import { EventsOperator } from './operator/pages/events-operator/events-operator
 import { EventsClient } from './client/pages/events-client/events-client';
 import {MatTableModule} from "@angular/material/table";
 import {MatDialogModule} from "@angular/material/dialog";
+import { OnboardingSession } from './operator/pages/onboarding-session/onboarding-session';
+import {MatSelectModule} from "@angular/material/select";
+import { OnboardingClient } from './onboarding/pages/onboarding-client/onboarding-client';
+import { CompleteProfile } from './onboarding/pages/complete-profile/complete-profile';
 
 @NgModule({
   declarations: [
@@ -60,7 +64,10 @@ import {MatDialogModule} from "@angular/material/dialog";
     VerifyAccount,
     CreateClientDialog,
     EventsOperator,
-    EventsClient
+    EventsClient,
+    OnboardingSession,
+    OnboardingClient,
+    CompleteProfile
   ],
   imports: [
     BrowserModule,
@@ -81,7 +88,8 @@ import {MatDialogModule} from "@angular/material/dialog";
     MatStepperModule,
     MatCheckbox,
     MatTableModule,
-    MatDialogModule
+    MatDialogModule,
+    MatSelectModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

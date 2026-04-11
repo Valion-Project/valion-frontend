@@ -17,5 +17,12 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     icon: 'assignment',
     route: 'events-operator',
     permissions: ['EVENTS_OPERATOR']
+  },
+  {
+    label: 'Onboarding',
+    icon: 'qr_code_2',
+    route: 'onboarding-session',
+    //TODO ponerle sus respectivos permisos
+    //permissions: ['EVENTS_OPERATOR']
   }
 ];

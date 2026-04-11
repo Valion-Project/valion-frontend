@@ -24,6 +24,9 @@ import {operatorRoleGuard} from "./operator/guards/operator-role-guard";
 import {EventsClient} from "./client/pages/events-client/events-client";
 import {clientRoleGuard} from "./client/guards/client-role-guard";
 import { Explore } from './pages/explore/explore';
+import {OnboardingSession} from "./operator/pages/onboarding-session/onboarding-session";
+import {OnboardingClient} from "./onboarding/pages/onboarding-client/onboarding-client";
+import {CompleteProfile} from "./onboarding/pages/complete-profile/complete-profile";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -44,6 +47,11 @@ const routes: Routes = [
 
   { path: 'redirect/:token', component: Redirect, canActivate: [noTokenGuard] },
 
+  //TODO ponerle que reciba el onboardingSessionId en el path
+  { path: 'onboarding', component: OnboardingClient, canActivate: [noTokenGuard] },
+  //TODO ponerle que reciba el token en el path
+  { path: 'complete-profile', component: CompleteProfile, canActivate: [noTokenGuard] },
+
   {
     path: 'home/:role',
     component: HomePrincipal,
@@ -53,10 +61,12 @@ const routes: Routes = [
       { path: 'profile', component: ProfilePrincipal, canActivate: [correctRoleGuard] },
 
       //Client
-      { path: 'events-client', component: EventsClient, canActivate: [correctRoleGuard, clientRoleGuard, permissionGuard] },
+      { path: 'events-client', component: EventsClient, canActivate: [correctRoleGuard, clientRoleGuard] },
 
       //Operator
       { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },
+      //TODO ponerle sus respectivos permisos
+      { path: 'onboarding-session', component: OnboardingSession, canActivate: [correctRoleGuard, operatorRoleGuard]},
     ]
   },
 

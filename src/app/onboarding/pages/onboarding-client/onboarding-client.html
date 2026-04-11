@@ -1,0 +1,27 @@
+<div style="display: flex; flex-direction: column; height: 100%; justify-content: center; align-items: center">
+    <div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+        <h1 style="margin: 0">🎉 ¡Bienvenido!</h1>
+        <p style="margin: 0">Estás a un paso de empezar a ganar recompensas</p>
+    </div>
+    <mat-card style="background: #ffffff; margin: 10px" class="card-width">
+        <mat-card-content style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <span style="font-size: 24px">⭐</span>
+                <h3 style="margin: 0">
+                    Recibirás {{ quantity }}
+                    {{ programType === 'POINTS' ? 'puntos' : 'visitas' }}
+                </h3>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                    <mat-label>Correo electrónico</mat-label>
+                    <input matInput [(ngModel)]="email"/>
+                </mat-form-field>
+                <button matButton="filled" (click)="startOnboarding()">
+                    Empezar
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+    <p style="margin: 0; text-align: center">Rápido, seguro y sin complicaciones 🚀</p>
+</div>
