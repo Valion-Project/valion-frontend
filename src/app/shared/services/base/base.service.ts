@@ -37,7 +37,7 @@ export class BaseService<T, TM> {
       headers: {
         'Content-Type': 'application/json'
       }
-    })
+    }).pipe(catchError(this.handleError));
   }
 
   update(id: number, body: TM): Observable<T> {

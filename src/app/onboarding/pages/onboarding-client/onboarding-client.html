@@ -5,22 +5,34 @@
     </div>
     <mat-card style="background: #ffffff; margin: 10px" class="card-width">
         <mat-card-content style="display: flex; flex-direction: column; gap: 16px;">
-            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
-                <span style="font-size: 24px">⭐</span>
-                <h3 style="margin: 0">
-                    Recibirás {{ quantity }}
-                    {{ programType === 'POINTS' ? 'puntos' : 'visitas' }}
-                </h3>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
-                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
-                    <mat-label>Correo electrónico</mat-label>
-                    <input matInput [(ngModel)]="email"/>
-                </mat-form-field>
-                <button matButton="filled" (click)="startOnboarding()">
-                    Empezar
-                </button>
-            </div>
+            @if (dataLoaded === 1) {
+                <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <span style="font-size: 24px">⭐</span>
+                    <h3 style="margin: 0">
+                        Recibirás {{ onboardingSession.quantity }}
+                        {{ onboardingSession.companyProgram.loyaltyProgram.name === 'POINTS' ? (onboardingSession.quantity === 1 ? 'punto' : 'puntos') : (onboardingSession.quantity === 1 ? 'visita' : 'visitas') }}
+                    </h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                        <mat-label>Correo electrónico</mat-label>
+                        <input matInput [(ngModel)]="email"/>
+                    </mat-form-field>
+                    <button matButton="filled" (click)="startOnboarding()">
+                        Empezar
+                    </button>
+                </div>
+            } @else if (dataLoaded === 0) {
+                <div style="display: flex; justify-content: center; margin: 20px 0">
+                    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                </div>
+            } @else {
+                <div style="display: flex; flex-direction: column; align-items: center; margin: 20px 0; gap: 10px;">
+                    <mat-icon style="font-size: 48px; width: 48px; height: 48px;">sentiment_very_dissatisfied</mat-icon>
+                    <span style="font-size: 18px">Lo sentimos, este enlace de onboarding ya no es válido o ha expirado.</span>
+                    <p style="margin: 0">Por favor, solicita un nuevo enlace para continuar.</p>
+                </div>
+            }
         </mat-card-content>
     </mat-card>
     <p style="margin: 0; text-align: center">Rápido, seguro y sin complicaciones 🚀</p>
