@@ -10,9 +10,9 @@
             <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
                     <mat-label>Programa de fidelización</mat-label>
-                    <mat-select [(ngModel)]="loyaltyProgramId" name="program">
+                    <mat-select [(ngModel)]="onboardingSession.companyProgramId" name="program" [disabled]="onboardingCreated">
                         @for (companyProgram of companyPrograms; track companyProgram.id) {
-                            <mat-option [value]="companyProgram.loyaltyProgram.id">
+                            <mat-option [value]="companyProgram.id">
                                 {{ companyProgram.loyaltyProgram.name }}
                             </mat-option>
                         }
@@ -20,15 +20,14 @@
                 </mat-form-field>
                 <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
                     <mat-label>Cantidad</mat-label>
-                    <input matInput type="number" [(ngModel)]="quantity"/>
+                    <input matInput type="number" [(ngModel)]="onboardingSession.quantity" [disabled]="onboardingCreated"/>
                 </mat-form-field>
-                <button matButton="filled" (click)="generateSession()">
+                <button matButton="filled" (click)="generateSession()" [disabled]="loading || onboardingCreated">
                     Generar QR
                 </button>
-                @if (qrUrl) {
+                @if (onboardingCreated) {
                     <h3 style="margin: 0">Escanea este código</h3>
-                        <img [src]="qrUrl" alt="QR Code" style="width: 200px; height: 200px;"/>
-                    <p style="margin: 0">Este cliente recibirá <strong>{{ quantity }}</strong> puntos</p>
+                    <img [src]="qrSrc" alt="QR Code" style="width: 200px; height: 200px;"/>
                     <p style="margin: 0">Expira en 5 minutos</p>
                 }
             </div>
