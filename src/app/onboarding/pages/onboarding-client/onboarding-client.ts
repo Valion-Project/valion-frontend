@@ -1,10 +1,12 @@
 import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {OnboardingSessionService} from "../../../operator/services/onboarding-session/onboarding-session.service";
 import {ErrorMessage} from "../../../shared/models/error-message";
 import {ErrorSnackBar} from "../../../shared/pages/error-snack-bar/error-snack-bar";
 import {OnboardingSessionDto} from "../../../operator/models/onboarding-session.dto";
 import {MatSnackBar} from "@angular/material/snack-bar";
+import {UserService} from "../../../core/services/user/user.service";
+import {UserQuickStartDto} from "../../../security/models/user-quick-start.dto";
 
 @Component({
   selector: 'app-onboarding-client',
@@ -14,23 +16,24 @@ import {MatSnackBar} from "@angular/material/snack-bar";
 })
 export class OnboardingClient implements OnInit {
   dataLoaded: number = 0;
+  loading: boolean = false;
 
-  onboardingSessionId: number;
+  userQuickStartDto: UserQuickStartDto;
 
   onboardingSession: OnboardingSessionDto;
 
-  email: string;
-
-  constructor(private onboardingSessionService: OnboardingSessionService, private route: ActivatedRoute,
+  constructor(private onboardingSessionService: OnboardingSessionService, private userService: UserService,
+              private route: ActivatedRoute, private router: Router,
               private snackBar: MatSnackBar, private cdr: ChangeDetectorRef) {
-    this.onboardingSessionId = this.route.snapshot.params['id'];
+    this.userQuickStartDto = {
+      onboardingSessionId: this.route.snapshot.params['id']
+    } as UserQuickStartDto;
     this.onboardingSession = {} as OnboardingSessionDto;
-    this.email = "";
   }
 
   ngOnInit() {
     this.dataLoaded = 0;
-    this.onboardingSessionService.getById(this.onboardingSessionId).subscribe({
+    this.onboardingSessionService.getByIdStringToValidate(this.userQuickStartDto.onboardingSessionId).subscribe({
       next: (response) => {
         this.dataLoaded = 1;
         this.onboardingSession = response.onboardingSession;
@@ -50,6 +53,25 @@ export class OnboardingClient implements OnInit {
   }
 
   startOnboarding() {
-
+    this.loading = true;
+    this.snackBar.open('Enviando correo para completar cuenta');
+    this.userService.quickStart(this.userQuickStartDto).subscribe({
+      next: () => {
+        this.loading = false;
+        this.cdr.detectChanges();
+        this.snackBar.dismiss();
+        this.router.navigate(['/login']).then();
+      },
+      error: (error: ErrorMessage) => {
+        this.loading = false;
+        this.cdr.detectChanges();
+        this.snackBar.openFromComponent(ErrorSnackBar, {
+          data: {
+            messages: error.message
+          },
+          duration: 2000
+        });
+      }
+    })
   }
 }

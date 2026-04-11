@@ -16,9 +16,9 @@
                 <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
                     <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
                         <mat-label>Correo electrónico</mat-label>
-                        <input matInput [(ngModel)]="email"/>
+                        <input matInput [(ngModel)]="userQuickStartDto.email" [disabled]="loading"/>
                     </mat-form-field>
-                    <button matButton="filled" (click)="startOnboarding()">
+                    <button matButton="filled" (click)="startOnboarding()" [disabled]="loading">
                         Empezar
                     </button>
                 </div>
