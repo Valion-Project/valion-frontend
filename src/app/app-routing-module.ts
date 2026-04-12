@@ -48,8 +48,7 @@ const routes: Routes = [
   { path: 'redirect/:token', component: Redirect, canActivate: [noTokenGuard] },
 
   { path: 'onboarding/:id', component: OnboardingClient, canActivate: [noTokenGuard] },
-  //TODO ponerle que reciba el token en el path
-  { path: 'complete-profile', component: CompleteProfile, canActivate: [noTokenGuard] },
+  { path: 'complete-profile/:token', component: CompleteProfile, canActivate: [noTokenGuard] },
 
   {
     path: 'home/:role',

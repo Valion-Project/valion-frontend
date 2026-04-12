@@ -24,7 +24,7 @@ export class OnboardingSessionService extends BaseService<OnboardingSessionApiRe
   }
 
   getByIdStringToValidate(id: string): Observable<OnboardingSessionApiResponse> {
-    return this.http.get<OnboardingSessionApiResponse>(`${this.basePath}/id/${id}`, {
+    return this.http.get<OnboardingSessionApiResponse>(`${this.basePath}/validate/${id}`, {
       headers: {
         'Content-Type': 'application/json'
       }

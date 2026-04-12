@@ -1,32 +1,38 @@
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 16px">
-    <div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
-        <h1 style="margin: 0">✨ Completa tu perfil</h1>
-        <p style="margin: 0">Solo un paso más para empezar a disfrutar de tus recompensas</p>
-    </div>
-    <mat-card style="background: #ffffff; margin: 10px" class="card-width">
-        <mat-card-content>
-            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
-                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
-                    <mat-label>Nombre</mat-label>
-                    <input matInput [(ngModel)]="firstName"/>
-                </mat-form-field>
-                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
-                    <mat-label>Apellido</mat-label>
-                    <input matInput [(ngModel)]="lastName"/>
-                </mat-form-field>
-                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
-                    <mat-label>DNI</mat-label>
-                    <input matInput [(ngModel)]="dni"/>
-                </mat-form-field>
-                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
-                    <mat-label>Contraseña</mat-label>
-                    <input matInput type="password" [(ngModel)]="password"/>
-                </mat-form-field>
-                <button matButton="filled" (click)="completeOnboarding()">
-                    Finalizar registro
-                </button>
-            </div>
-        </mat-card-content>
-    </mat-card>
-    <p style="margin: 0; text-align: center">🔒 Tus datos están protegidos</p>
+    @if (dataLoading) {
+        <div style="display: flex; justify-content: center; margin: 20px 0">
+            <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+        </div>
+    } @else {
+        <div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+            <h1 style="margin: 0">✨ Completa tu perfil</h1>
+            <p style="margin: 0">Solo un paso más para empezar a disfrutar de tus recompensas</p>
+        </div>
+        <mat-card style="background: #ffffff; margin: 10px" class="card-width">
+            <mat-card-content>
+                <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput [(ngModel)]="completeOnboardingDto.name" [disabled]="loading"/>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                        <mat-label>Apellido</mat-label>
+                        <input matInput [(ngModel)]="completeOnboardingDto.lastName" [disabled]="loading"/>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                        <mat-label>DNI</mat-label>
+                        <input matInput [(ngModel)]="completeOnboardingDto.identificationNumber" [disabled]="loading"/>
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                        <mat-label>Contraseña</mat-label>
+                        <input matInput type="password" [(ngModel)]="completeOnboardingDto.password" [disabled]="loading"/>
+                    </mat-form-field>
+                    <button matButton="filled" (click)="completeOnboarding()" [disabled]="loading">
+                        Finalizar registro
+                    </button>
+                </div>
+            </mat-card-content>
+        </mat-card>
+        <p style="margin: 0; text-align: center">🔒 Tus datos están protegidos</p>
+    }
 </div>

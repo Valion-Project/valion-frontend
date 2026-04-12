@@ -6,6 +6,7 @@ import {UserDto} from "../../models/user.dto";
 import {catchError, Observable} from "rxjs";
 import {RegisterDto} from "../../../security/models/register.dto";
 import {UserQuickStartDto} from "../../../security/models/user-quick-start.dto";
+import {CompleteOnboardingDto} from "../../../security/models/complete-onboarding.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -33,11 +34,29 @@ export class UserService extends BaseService<UserApiResponse, UserDto>{
     }).pipe(catchError(this.handleError));
   }
 
+  completeOnboarding(token: string, body: CompleteOnboardingDto): Observable<UserApiResponse> {
+    return this.http.post<UserApiResponse>(`${this.basePath}/complete-onboarding`, body, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
+      }
+    }).pipe(catchError(this.handleError));
+  }
+
   generateTokenByProfileToken(): Observable<UserApiResponse> {
     return this.http.get<UserApiResponse>(`${this.basePath}/token-from-profile-token`, {
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    }).pipe(catchError(this.handleError));
+  }
+
+  verifyPendingUser(token: string): Observable<UserApiResponse> {
+    return this.http.get<UserApiResponse>(`${this.basePath}/verify-pending`, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`
       }
     }).pipe(catchError(this.handleError));
   }
