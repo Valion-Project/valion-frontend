@@ -69,6 +69,26 @@ export class UserAuxService {
     return permissions.some(p => userPermissions.includes(p));
   }
 
+  contextOptionsCount() {
+    let count = 0;
+
+    if (this.contextOptions.superadmin) {
+      count++;
+    }
+
+    if (this.contextOptions.client) {
+      count++;
+    }
+
+    for (const company of this.contextOptions.companies) {
+      for (const {} of company.profiles) {
+        count++;
+      }
+    }
+
+    return count;
+  }
+
   signOut() {
     this.user = {} as UserDto;
     this.contextOptions = {} as ContextOptions;

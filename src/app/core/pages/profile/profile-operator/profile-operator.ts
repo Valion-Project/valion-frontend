@@ -22,6 +22,8 @@ import {ClientDto} from "../../../models/client.dto";
 export class ProfileOperator {
   savingUser: boolean = false;
 
+  contextOptionsCount: number;
+
   isClient: boolean;
 
   user: UserDto;
@@ -34,6 +36,7 @@ export class ProfileOperator {
               private router: Router, private communicationService: CommunicationService,
               private snackBar: MatSnackBar, private dialog: MatDialog,
               private cdr: ChangeDetectorRef) {
+    this.contextOptionsCount = this.userAuxService.contextOptionsCount();
     this.isClient = this.userAuxService.getContextOptions().client;
     this.user = this.userAuxService.getUser();
     this.userToUpdate = {...this.user};

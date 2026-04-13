@@ -5,13 +5,17 @@
                 <mat-icon>person</mat-icon>
             </div>
             <mat-card-title>{{ user.name }} {{ user.lastName }}</mat-card-title>
-            <button matIconButton [matMenuTriggerFor]="menu">
-                <mat-icon>more_vert</mat-icon>
-            </button>
-            <mat-menu #menu="matMenu">
-                <button mat-menu-item (click)="changeProfile()">
-                    <span>Cambiar de perfil</span>
+            @if (contextOptionsCount > 1 || !isClient) {
+                <button matIconButton [matMenuTriggerFor]="menu">
+                    <mat-icon>more_vert</mat-icon>
                 </button>
+            }
+            <mat-menu #menu="matMenu">
+                @if (contextOptionsCount > 1) {
+                    <button mat-menu-item (click)="changeProfile()">
+                        <span>Cambiar de perfil</span>
+                    </button>
+                }
                 @if (!isClient) {
                     <button mat-menu-item (click)="createClient()">
                         <span>Convertirme en cliente</span>

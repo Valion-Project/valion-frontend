@@ -17,12 +17,15 @@ import {ErrorSnackBar} from "../../../../shared/pages/error-snack-bar/error-snac
 export class ProfileClient {
   savingUser: boolean = false;
 
+  contextOptionsCount: number;
+
   user: UserDto;
   userToUpdate: UserDto;
 
   constructor(private userService: UserService, private userAuxService: UserAuxService,
               private router: Router, private communicationService: CommunicationService,
               private snackBar: MatSnackBar, private cdr: ChangeDetectorRef) {
+    this.contextOptionsCount = this.userAuxService.contextOptionsCount();
     this.user = this.userAuxService.getUser();
     this.userToUpdate = {...this.user};
   }
