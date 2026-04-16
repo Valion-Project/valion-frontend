@@ -3,7 +3,6 @@ import { Component, inject } from '@angular/core';
 import { MatButton, MatFabButton, MatMiniFabButton } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIcon } from '@angular/material/icon';
-import { QrDialog } from '../qr-dialog/qr-dialog';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 
 @Component({
@@ -49,12 +48,7 @@ export class WalletComponent {
   readonly dialog = inject(MatDialog);
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(QrDialog);
 
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-      
-    });
   }
 
 }

@@ -43,6 +43,7 @@ import {MatSelectModule} from "@angular/material/select";
 import { OnboardingClient } from './onboarding/pages/onboarding-client/onboarding-client';
 import { CompleteProfile } from './onboarding/pages/complete-profile/complete-profile';
 import { SearchClient } from './operator/pages/search-client/search-client';
+import { PersonalQrDialog } from './client/dialogs/personal-qr-dialog/personal-qr-dialog';
 
 @NgModule({
   declarations: [
@@ -68,7 +69,8 @@ import { SearchClient } from './operator/pages/search-client/search-client';
     OnboardingSession,
     OnboardingClient,
     CompleteProfile,
-    SearchClient
+    SearchClient,
+    PersonalQrDialog
   ],
   imports: [
     BrowserModule,

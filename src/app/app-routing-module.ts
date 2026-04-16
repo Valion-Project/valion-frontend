@@ -63,8 +63,7 @@ const routes: Routes = [
       //Operator
       { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },
       { path: 'onboarding-session', component: OnboardingSession, canActivate: [correctRoleGuard, operatorRoleGuard], data: { permissions: [ 'ONBOARDING_CLIENT'] } },
-      //TODO poner sus respectivos permisos
-      { path: 'search-client', component: SearchClient, canActivate: [correctRoleGuard, operatorRoleGuard] },
+      { path: 'search-client', component: SearchClient, canActivate: [correctRoleGuard, operatorRoleGuard], data: { permissions: [ 'SEARCH_CLIENT'] } },
     ]
   },
 

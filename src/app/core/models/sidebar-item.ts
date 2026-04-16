@@ -22,7 +22,12 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
     label: 'Onboarding',
     icon: 'qr_code_2',
     route: 'onboarding-session',
-    //TODO ponerle sus respectivos permisos
-    //permissions: ['EVENTS_OPERATOR']
+    permissions: ['ONBOARDING_CLIENT']
+  },
+  {
+    label: 'Buscar Cliente',
+    icon: 'person_search',
+    route: 'search-client',
+    permissions: ['SEARCH_CLIENT']
   }
 ];

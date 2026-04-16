@@ -16,6 +16,10 @@
                 <mat-icon>assignment</mat-icon>
                 <span>Eventos</span>
             </button>
+            <button matButton style="justify-content: flex-start" (click)="openQrDialog()">
+                <mat-icon>qr_code_2</mat-icon>
+                <span>Qr Personal</span>
+            </button>
         </div>
         <div style="margin: 12px;">
             <button matButton="filled" (click)="signOut()" style="background-color: #ff6464; width: 100%;">
@@ -38,6 +42,12 @@
                 <div style="display: flex; flex-direction: column; align-items: center;">
                     <mat-icon>assignment</mat-icon>
                     <span>Eventos</span>
+                </div>
+            </button>
+            <button matButton (click)="openQrDialog()">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <mat-icon>qr_code_2</mat-icon>
+                    <span>Qr Personal</span>
                 </div>
             </button>
         </div>
