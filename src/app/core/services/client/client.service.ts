@@ -22,4 +22,12 @@ export class ClientService extends BaseService<ClientApiResponse, ClientDto> {
       }
     }).pipe(catchError(this.handleError));
   }
+
+  getQrById(id: number): Observable<ClientApiResponse> {
+    return this.http.get<ClientApiResponse>(`${this.basePath}/qr-id/${id}/`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    }).pipe(catchError(this.handleError));
+  }
 }
