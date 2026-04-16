@@ -1,0 +1,21 @@
+<div class="container">
+    <mat-card style="background: #ffffff; margin: 10px">
+        <mat-card-header>
+            <mat-card-title>Identificar Cliente</mat-card-title>
+            <mat-card-subtitle>
+                Inicia una gestión buscando al cliente por su dni
+            </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="input">
+                    <mat-label>Dni</mat-label>
+                    <input matInput type="number" [(ngModel)]="identificationNumber" [disabled]="loading"/>
+                </mat-form-field>
+                <button matButton="filled" (click)="searchClient()" [disabled]="loading">
+                    Buscar cliente
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

@@ -10,7 +10,6 @@ import {homeTokenGuard} from "./core/guards/home-token-guard";
 import {Redirect} from "./security/pages/redirect/redirect";
 import { WalletComponent } from './pages/wallet/wallet';
 import { ClientLayout } from './pages/client-layout/client-layout';
-import { QrScaner } from './pages/qr-scanner/qr-scanner';
 import {homeDefaultRedirectGuard} from "./core/guards/home-default-redirect-guard";
 import {HomeRedirection} from "./core/pages/home-redirection/home-redirection";
 import {correctRoleGuard} from "./core/guards/correct-role-guard";
@@ -27,6 +26,7 @@ import { Explore } from './pages/explore/explore';
 import {OnboardingSession} from "./operator/pages/onboarding-session/onboarding-session";
 import {OnboardingClient} from "./onboarding/pages/onboarding-client/onboarding-client";
 import {CompleteProfile} from "./onboarding/pages/complete-profile/complete-profile";
+import {SearchClient} from "./operator/pages/search-client/search-client";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -41,7 +41,6 @@ const routes: Routes = [
       { path: '', redirectTo: 'wallet', pathMatch: 'full' },
     ]
   },
-  { path: 'cashier', component: QrScaner },
 
   { path: 'selection-context', component: SelectionContext, canActivate: [selectionContextTokenGuard] },
 
@@ -63,8 +62,9 @@ const routes: Routes = [
 
       //Operator
       { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },
-      //TODO ponerle sus respectivos permisos
-      { path: 'onboarding-session', component: OnboardingSession, canActivate: [correctRoleGuard, operatorRoleGuard]},
+      { path: 'onboarding-session', component: OnboardingSession, canActivate: [correctRoleGuard, operatorRoleGuard], data: { permissions: [ 'ONBOARDING_CLIENT'] } },
+      //TODO poner sus respectivos permisos
+      { path: 'search-client', component: SearchClient, canActivate: [correctRoleGuard, operatorRoleGuard] },
     ]
   },
 
