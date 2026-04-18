@@ -44,6 +44,8 @@ import { OnboardingClient } from './onboarding/pages/onboarding-client/onboardin
 import { CompleteProfile } from './onboarding/pages/complete-profile/complete-profile';
 import { SearchClient } from './operator/pages/search-client/search-client';
 import { PersonalQrDialog } from './client/dialogs/personal-qr-dialog/personal-qr-dialog';
+import { InfoClient } from './operator/pages/info-client/info-client';
+import {MatButtonToggleModule} from "@angular/material/button-toggle";
 
 @NgModule({
   declarations: [
@@ -70,7 +72,8 @@ import { PersonalQrDialog } from './client/dialogs/personal-qr-dialog/personal-q
     OnboardingClient,
     CompleteProfile,
     SearchClient,
-    PersonalQrDialog
+    PersonalQrDialog,
+    InfoClient
   ],
   imports: [
     BrowserModule,
@@ -91,7 +94,8 @@ import { PersonalQrDialog } from './client/dialogs/personal-qr-dialog/personal-q
     MatCheckbox,
     MatTableModule,
     MatDialogModule,
-    MatSelectModule
+    MatSelectModule,
+    MatButtonToggleModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

@@ -30,4 +30,12 @@ export class ClientService extends BaseService<ClientApiResponse, ClientDto> {
       }
     }).pipe(catchError(this.handleError));
   }
+
+  getByIdAndCompanyId(id: number, companyId: number): Observable<ClientApiResponse> {
+    return this.http.get<ClientApiResponse>(`${this.basePath}/id/${id}/company/${companyId}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    }).pipe(catchError(this.handleError));
+  }
 }

@@ -1,0 +1,19 @@
+.client-header {
+    width: 40%;
+    background: #ffffff;
+}
+
+.selected {
+    border: 2px solid #3f51b5;
+    background: #fff;
+}
+
+.un-selected {
+    border: 2px solid transparent;
+}
+
+@media (max-width: 767px) {
+    .client-header {
+        width: 90%;
+    }
+}
