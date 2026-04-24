@@ -20,6 +20,10 @@
                 <mat-icon>qr_code_2</mat-icon>
                 <span>Qr Personal</span>
             </button>
+            <button matButton style="justify-content: flex-start" [routerLink]="['associated-stores']">
+                <mat-icon>storefront</mat-icon>
+                <span>Tiendas asociadas</span>
+            </button>
         </div>
         <div style="margin: 12px;">
             <button matButton="filled" (click)="signOut()" style="background-color: #ff6464; width: 100%;">
@@ -48,6 +52,12 @@
                 <div style="display: flex; flex-direction: column; align-items: center;">
                     <mat-icon>qr_code_2</mat-icon>
                     <span>Qr Personal</span>
+                </div>
+            </button>
+            <button matButton [routerLink]="['associated-stores']">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <mat-icon>storefront</mat-icon>
+                    <span>Tiendas</span>
                 </div>
             </button>
         </div>

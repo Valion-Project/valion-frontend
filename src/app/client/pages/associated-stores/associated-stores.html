@@ -1,0 +1,28 @@
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+    <div style="width: 90%; margin-top: 10px">
+        <h1 style="margin: 0">Tiendas disponibles</h1>
+    </div>
+    <div class="stores-grid">
+        @for (store of stores; track store.id) {
+          <mat-card class="store-card">
+            <img mat-card-image [src]="store.logo" [alt]="store.name" style="height: 150px; object-fit: cover;">
+            <mat-card-header>
+              <mat-card-title>{{ store.name }}</mat-card-title>
+              <mat-card-subtitle>{{ store.category }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-chip-set aria-label="Programas disponibles">
+                @for (program of store.programs; track program) {
+                  <mat-chip>{{ program }}</mat-chip>
+                }
+              </mat-chip-set>
+            </mat-card-content>
+            <mat-card-actions>
+              <button matButton="filled" style="width: 100%" [routerLink]="['../store-detail', store.id]">
+                Ver detalles
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+    </div>
+</div>

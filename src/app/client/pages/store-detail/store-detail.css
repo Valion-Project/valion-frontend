@@ -1,0 +1,30 @@
+.detail-container {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    gap: 20px;
+}
+
+.info {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.rewards-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+@media (max-width: 767px) {
+    .detail-container {
+        width: 90%
+    }
+    .info {
+        grid-template-columns: 1fr;
+    }
+    .rewards-grid {
+        grid-template-columns: 1fr;
+    }
+}

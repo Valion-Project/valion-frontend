@@ -46,6 +46,9 @@ import { SearchClient } from './operator/pages/search-client/search-client';
 import { PersonalQrDialog } from './client/dialogs/personal-qr-dialog/personal-qr-dialog';
 import { InfoClient } from './operator/pages/info-client/info-client';
 import {MatButtonToggleModule} from "@angular/material/button-toggle";
+import { AssociatedStores } from './client/pages/associated-stores/associated-stores';
+import {MatChipsModule} from "@angular/material/chips";
+import { StoreDetail } from './client/pages/store-detail/store-detail';
 
 @NgModule({
   declarations: [
@@ -73,7 +76,9 @@ import {MatButtonToggleModule} from "@angular/material/button-toggle";
     CompleteProfile,
     SearchClient,
     PersonalQrDialog,
-    InfoClient
+    InfoClient,
+    AssociatedStores,
+    StoreDetail
   ],
   imports: [
     BrowserModule,
@@ -95,7 +100,8 @@ import {MatButtonToggleModule} from "@angular/material/button-toggle";
     MatTableModule,
     MatDialogModule,
     MatSelectModule,
-    MatButtonToggleModule
+    MatButtonToggleModule,
+    MatChipsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

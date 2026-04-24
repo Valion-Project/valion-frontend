@@ -1,0 +1,12 @@
+.stores-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  width: 90%;
+}
+
+@media (max-width: 767px) {
+  .stores-grid {
+    grid-template-columns: 1fr;
+  }
+}

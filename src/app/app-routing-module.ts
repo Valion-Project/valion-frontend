@@ -25,6 +25,11 @@ import {OnboardingClient} from "./onboarding/pages/onboarding-client/onboarding-
 import {CompleteProfile} from "./onboarding/pages/complete-profile/complete-profile";
 import {SearchClient} from "./operator/pages/search-client/search-client";
 import {InfoClient} from "./operator/pages/info-client/info-client";
+import {ClientLayout} from "./pages/client-layout/client-layout";
+import {WalletComponent} from "./pages/wallet/wallet";
+import {AssociatedStores} from "./client/pages/associated-stores/associated-stores";
+import {StoreDetail} from "./client/pages/store-detail/store-detail";
+import {storeIdExistsGuard} from "./client/guards/store-id-exists-guard";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -39,6 +44,14 @@ const routes: Routes = [
   { path: 'onboarding/:id', component: OnboardingClient, canActivate: [noTokenGuard] },
   { path: 'complete-profile/:token', component: CompleteProfile, canActivate: [noTokenGuard] },
 
+  //Borrar
+  { path: 'client', component: ClientLayout,
+    children: [
+      { path: 'wallet', component: WalletComponent },
+      { path: '', redirectTo: 'wallet', pathMatch: 'full' },
+    ]
+  },
+
   {
     path: 'home/:role',
     component: HomePrincipal,
@@ -49,13 +62,14 @@ const routes: Routes = [
 
       //Client
       { path: 'events-client', component: EventsClient, canActivate: [correctRoleGuard, clientRoleGuard] },
+      { path: 'associated-stores', component: AssociatedStores, canActivate: [correctRoleGuard, clientRoleGuard] },
+      { path: 'store-detail/:id', component: StoreDetail, canActivate: [correctRoleGuard, clientRoleGuard, storeIdExistsGuard] },
 
       //Operator
       { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },
       { path: 'onboarding-session', component: OnboardingSession, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'ONBOARDING_CLIENT'] } },
       { path: 'search-client', component: SearchClient, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'SEARCH_CLIENT'] } },
-      { path: 'info-client/:clientId', component: InfoClient, canActivate: [correctRoleGuard, operatorRoleGuard] },
-      //{ path: 'info-client/:clientId', component: InfoClient, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'MANAGE_BENEFITS'] } },
+      { path: 'info-client/:clientId', component: InfoClient, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'MANAGE_BENEFITS'] } },
     ]
   },
 
