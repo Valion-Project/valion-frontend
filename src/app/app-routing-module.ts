@@ -30,6 +30,9 @@ import {WalletComponent} from "./pages/wallet/wallet";
 import {AssociatedStores} from "./client/pages/associated-stores/associated-stores";
 import {StoreDetail} from "./client/pages/store-detail/store-detail";
 import {storeIdExistsGuard} from "./client/guards/store-id-exists-guard";
+import {MyWallet} from "./client/pages/my-wallet/my-wallet";
+import {CardDetail} from "./client/pages/card-detail/card-detail";
+import {cardIdExistsGuard} from "./client/guards/card-id-exists-guard";
 
 const routes: Routes = [
   { path: 'login', component: Login, canActivate: [noTokenGuard] },
@@ -64,6 +67,8 @@ const routes: Routes = [
       { path: 'events-client', component: EventsClient, canActivate: [correctRoleGuard, clientRoleGuard] },
       { path: 'associated-stores', component: AssociatedStores, canActivate: [correctRoleGuard, clientRoleGuard] },
       { path: 'store-detail/:id', component: StoreDetail, canActivate: [correctRoleGuard, clientRoleGuard, storeIdExistsGuard] },
+      { path: 'my-wallet', component: MyWallet, canActivate: [correctRoleGuard, clientRoleGuard] },
+      { path: 'card-detail/:id', component: CardDetail, canActivate: [correctRoleGuard, clientRoleGuard, cardIdExistsGuard] },
 
       //Operator
       { path: 'events-operator', component: EventsOperator, canActivate: [correctRoleGuard, operatorRoleGuard, permissionGuard], data: { permissions: [ 'EVENTS_OPERATOR'] } },

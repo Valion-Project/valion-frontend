@@ -4,7 +4,7 @@
     </div>
     <div class="stores-grid">
         @for (store of stores; track store.id) {
-          <mat-card class="store-card">
+          <mat-card style="background: white">
             <img mat-card-image [src]="store.logo" [alt]="store.name" style="height: 150px; object-fit: cover;">
             <mat-card-header>
               <mat-card-title>{{ store.name }}</mat-card-title>

@@ -1,0 +1,54 @@
+<div style="display: flex; flex-direction: column; height: 100%; gap: 10px; align-items: center; margin-bottom: 10px">
+    <div style="margin: 10px 10px 0 10px; text-align: end; width: 100%;">
+        <button mat-button [routerLink]="['../../my-wallet']">
+            <mat-icon>arrow_back</mat-icon> Volver a mis tarjetas
+        </button>
+    </div>
+    <div class="info">
+        <mat-card style="color: white; display: flex; flex-direction: column; gap: 15px" [class.points]="card.programType === 'points'" [class.visits]="card.programType === 'visits'">
+            <mat-card-header>
+                <div mat-card-avatar style="display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.3);">
+                    <mat-icon>{{ card.programType === 'points' ? 'stars' : 'calendar_today' }}</mat-icon>
+                </div>
+                <mat-card-title>{{ card.storeName }}</mat-card-title>
+                <mat-card-subtitle style="color: rgba(255, 255, 255, 0.8);">{{ card.programType === 'points' ? 'Programa de Puntos' : 'Programa de Visitas' }}</mat-card-subtitle>
+            </mat-card-header>
+            <mat-card-content style="display: flex; flex-direction: column; align-items: center;">
+                <span style="font-size: 4rem; line-height: 1;">{{ card.amount }}</span>
+                <span style="font-size: 1.1rem;">{{ card.programType === 'points' ? 'Puntos Acumulados' : 'Visitas Realizadas' }}</span>
+            </mat-card-content>
+        </mat-card>
+        <h2 style="margin: 0">Recompensas</h2>
+        <div class="rewards-grid">
+            @for (reward of rewards; track reward.name) {
+                <mat-card [class.redeemable]="card.amount >= reward.requirementValue">
+                    <mat-card-content style="display: flex; flex-direction: column; gap: 15px; justify-content: space-between">
+                        <div style="display: flex; justify-content: space-between;">
+                            <span style="font-weight: 700; font-size: 1.1rem;">{{ reward.name }}</span>
+                            <span>
+                                {{ reward.requirementValue }} {{ card.programType === 'points' ? 'pts' : 'visitas' }}
+                            </span>
+                        </div>
+                        <p style="margin: 0; color: #7f8c8d;">{{ reward.description }}</p>
+                        @if (card.amount < reward.requirementValue) {
+                            <div class="progress-container">
+                                <mat-progress-bar
+                                    mode="determinate"
+                                    [value]="(card.amount / reward.requirementValue) * 100">
+                                </mat-progress-bar>
+                                <span style="font-style: italic;">
+                                    Faltan {{ reward.requirementValue - card.amount }} {{ card.programType === 'points' ? 'puntos' : 'visitas' }}
+                                </span>
+                            </div>
+                        } @else {
+                            <div style="display: flex; align-items: center; color: #2e7d32; font-weight: 600; gap: 8px;">
+                                <mat-icon>check_circle</mat-icon>
+                                <span>¡Disponible para canjear!</span>
+                            </div>
+                        }
+                    </mat-card-content>
+                </mat-card>
+            }
+        </div>
+    </div>
+</div>

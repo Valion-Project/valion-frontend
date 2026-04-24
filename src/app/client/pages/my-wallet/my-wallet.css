@@ -1,0 +1,29 @@
+.company-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 50%;
+}
+
+.cards-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 767px) {
+  .company-list {
+    width: 90%;
+  }
+  .cards-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.points-card {
+  background: linear-gradient(135deg, #ffd700 0%, #ffb900 100%);
+}
+
+.visits-card {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+}

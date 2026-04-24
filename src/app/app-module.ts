@@ -49,6 +49,9 @@ import {MatButtonToggleModule} from "@angular/material/button-toggle";
 import { AssociatedStores } from './client/pages/associated-stores/associated-stores';
 import {MatChipsModule} from "@angular/material/chips";
 import { StoreDetail } from './client/pages/store-detail/store-detail';
+import { MyWallet } from './client/pages/my-wallet/my-wallet';
+import { CardDetail } from './client/pages/card-detail/card-detail';
+import {MatProgressBar} from "@angular/material/progress-bar";
 
 @NgModule({
   declarations: [
@@ -78,7 +81,9 @@ import { StoreDetail } from './client/pages/store-detail/store-detail';
     PersonalQrDialog,
     InfoClient,
     AssociatedStores,
-    StoreDetail
+    StoreDetail,
+    MyWallet,
+    CardDetail
   ],
   imports: [
     BrowserModule,
@@ -101,7 +106,8 @@ import { StoreDetail } from './client/pages/store-detail/store-detail';
     MatDialogModule,
     MatSelectModule,
     MatButtonToggleModule,
-    MatChipsModule
+    MatChipsModule,
+    MatProgressBar
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),

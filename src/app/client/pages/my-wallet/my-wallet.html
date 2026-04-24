@@ -1,0 +1,33 @@
+<div style="display: flex; flex-direction: column; gap: 16px; align-items: center;">
+    <div style="width: 90%; margin-top: 10px">
+        <h1 style="margin: 0">Mi Billetera</h1>
+    </div>
+    <div class="company-list">
+        @for (wallet of wallets; track wallet.companyName) {
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <h2 style="margin: 0">{{ wallet.companyName }}</h2>
+                <div class="cards-list">
+                    @for (card of wallet.cards; track card.type) {
+                        <mat-card style="cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 15px; color: white;" [class.points-card]="card.type === 'Puntos'" [class.visits-card]="card.type === 'Visitas'" [routerLink]="['../card-detail', card.id]">
+                            <mat-card-header>
+                                <div mat-card-avatar style="display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.3);">
+                                    <mat-icon>{{ card.type === 'Puntos' ? 'stars' : 'calendar_today' }}</mat-icon>
+                                </div>
+                                <mat-card-title>{{ wallet.companyName }}</mat-card-title>
+                                <mat-card-subtitle style="color: rgba(255, 255, 255, 0.8);">{{ card.type }}</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-content style="display: flex; gap: 8px;">
+                                <span style="font-size: 32px; font-weight: bold;">{{ card.balance }}</span>
+                                <span style="font-size: 16px;">{{ card.type === 'Puntos' ? 'puntos' : 'visitas' }}</span>
+                            </mat-card-content>
+                            <mat-card-actions style="display: flex; justify-content: space-between; background: rgba(0, 0, 0, 0.05);">
+                                <span>Ver detalles</span>
+                                <mat-icon>chevron_right</mat-icon>
+                            </mat-card-actions>
+                        </mat-card>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
