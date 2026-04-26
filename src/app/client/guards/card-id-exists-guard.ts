@@ -21,6 +21,7 @@ export const cardIdExistsGuard: CanActivateFn = (route) => {
   return cardService.getById(Number(cardIdParam)).pipe(
     map(response => {
       if (response.card.client.id === userClientId) {
+        userAuxService.setCardDetail(response.card);
         return true;
       } else {
         return router.createUrlTree(['/home', role]);

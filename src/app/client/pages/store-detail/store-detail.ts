@@ -1,24 +1,15 @@
-import { Component } from '@angular/core';
-
-interface Reward {
-  id: number;
-  name: string;
-  description: string;
-  pointsRequirement?: number;
-  visitsRequirement?: number;
-}
-
-interface StoreDetailData {
-  id: number;
-  name: string;
-  category: string;
-  logo: string;
-  banner: string;
-  programs: string[];
-  pointsAffiliated: boolean;
-  visitsAffiliated: boolean;
-  rewards: Reward[];
-}
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {CompanyDto} from "../../../core/models/company.dto";
+import {UserAuxService} from "../../../shared/services/user-aux/user-aux.service";
+import {RewardService} from "../../../operator/services/reward/reward.service";
+import {ErrorSnackBar} from "../../../shared/pages/error-snack-bar/error-snack-bar";
+import {MatSnackBar} from "@angular/material/snack-bar";
+import {RewardDto} from "../../../operator/models/reward.dto";
+import {firstValueFrom} from "rxjs";
+import {CardService} from "../../../operator/services/card/card.service";
+import {ClientDto} from "../../../core/models/client.dto";
+import {CardDto} from "../../../operator/models/card.dto";
+import {ErrorMessage} from "../../../shared/models/error-message";
 
 @Component({
   selector: 'app-store-detail',
@@ -26,31 +17,130 @@ interface StoreDetailData {
   templateUrl: './store-detail.html',
   styleUrl: './store-detail.css',
 })
-export class StoreDetail {
-  store: StoreDetailData = {
-    id: 1,
-    name: 'La Trattoria',
-    category: 'Restaurante Italiano',
-    logo: 'https://placehold.co/100x100?text=Logo',
-    banner: 'https://placehold.co/800x300?text=Banner+La+Trattoria',
-    programs: ['Puntos', 'Visitas'],
-    pointsAffiliated: false,
-    visitsAffiliated: true,
-    rewards: [
-      { id: 1, name: 'Postre gratis', description: 'Un delicioso postre a elección', pointsRequirement: 50 },
-      { id: 2, name: 'Plato de fondo 50% desc.', description: 'Válido para cualquier plato de la carta', pointsRequirement: 100, visitsRequirement: 5 },
-      { id: 3, name: 'Bebida de cortesía', description: 'Refresco o agua mineral', visitsRequirement: 5 },
-      { id: 4, name: 'Pizza familiar gratis', description: 'Cualquier especialidad de la casa', pointsRequirement: 200, visitsRequirement: 10 },
-    ]
-  };
+export class StoreDetail implements OnInit {
+  dataLoaded: number = 0;
+  loading: boolean = false;
+
+  company: CompanyDto;
+  client: ClientDto;
+
+  card: CardDto;
+
+  rewards: RewardDto[];
+
+  pointsAffiliated: boolean = false;
+  visitsAffiliated: boolean = false;
+
+  constructor(private rewardService: RewardService, private cardService: CardService,
+              private userAuxService: UserAuxService, private snackBar: MatSnackBar,
+              private cdr: ChangeDetectorRef) {
+    this.company = this.userAuxService.getCompanyDetail();
+    this.company.logo = 'https://placehold.co/100x100?text=Logo';
+    this.company.banner = 'https://placehold.co/800x300?text=Banner+La+Trattoria';
+    this.company.category = 'Restaurante Italiano';
+    this.company.pointProgram = this.company.companyPrograms.some(
+      companyProgram => companyProgram.loyaltyProgram.name === 'POINTS'
+    );
+    this.company.visitProgram = this.company.companyPrograms.some(
+      companyProgram => companyProgram.loyaltyProgram.name === 'VISITS'
+    );
+    this.client = this.userAuxService.getClient();
+    this.card = {
+      companyId: this.company.id,
+      clientId: this.client.id
+    } as CardDto;
+    this.rewards = [];
+  }
+
+  async ngOnInit() {
+    const cardApiResponse = await firstValueFrom(this.cardService.getByClientIdAndCompanyId(this.client.id, this.company.id)).catch(() => null);
+
+    if (cardApiResponse) {
+      const cardCompanyProgramIds = new Set(
+        cardApiResponse.cards.map(card => card.companyProgram.id)
+      );
+
+      this.pointsAffiliated = this.company.pointProgram && this.company.companyPrograms.some(companyProgram =>
+        cardCompanyProgramIds.has(companyProgram.id)
+      );
+      this.visitsAffiliated = this.company.visitProgram && this.company.companyPrograms.some(companyProgram =>
+        cardCompanyProgramIds.has(companyProgram.id)
+      );
+    }
+
+    try {
+      const rewardApiResponse = await firstValueFrom(this.rewardService.getByCompanyId(this.company.id));
+      this.rewards = rewardApiResponse.rewards;
+
+      this.dataLoaded = 1;
+      this.cdr.detectChanges();
+    } catch (error: any) {
+      this.dataLoaded = -1;
+      this.cdr.detectChanges();
+      this.snackBar.openFromComponent(ErrorSnackBar, {
+        data: {
+          messages: error.message
+        },
+        duration: 2000
+      });
+    }
+  }
 
   joinPointsProgram() {
-    this.store.pointsAffiliated = true;
-    console.log('Unido al programa de puntos');
+    this.loading = true;
+    const companyProgram = this.company.companyPrograms.find(
+      companyProgram => companyProgram.loyaltyProgram.name === 'POINTS'
+    );
+    if (companyProgram) {
+      this.card.companyProgramId = companyProgram.id;
+    }
+    this.snackBar.open("Afiliándote al programa");
+    this.cardService.create(this.card).subscribe({
+      next: () => {
+        this.loading = false;
+        this.pointsAffiliated = true;
+        this.cdr.detectChanges();
+        this.snackBar.dismiss();
+      },
+      error: (error: ErrorMessage) => {
+        this.loading = false;
+        this.cdr.detectChanges();
+        this.snackBar.openFromComponent(ErrorSnackBar, {
+          data: {
+            messages: error.message
+          },
+          duration: 2000
+        });
+      }
+    });
   }
 
   joinVisitsProgram() {
-    this.store.visitsAffiliated = true;
-    console.log('Unido al programa de visitas');
+    this.loading = true;
+    const companyProgram = this.company.companyPrograms.find(
+      companyProgram => companyProgram.loyaltyProgram.name === 'VISITS'
+    );
+    if (companyProgram) {
+      this.card.companyProgramId = companyProgram.id;
+    }
+    this.snackBar.open("Afiliándote al programa");
+    this.cardService.create(this.card).subscribe({
+      next: () => {
+        this.loading = false;
+        this.visitsAffiliated = true;
+        this.cdr.detectChanges();
+        this.snackBar.dismiss();
+      },
+      error: (error: ErrorMessage) => {
+        this.loading = false;
+        this.cdr.detectChanges();
+        this.snackBar.openFromComponent(ErrorSnackBar, {
+          data: {
+            messages: error.message
+          },
+          duration: 2000
+        });
+      }
+    });
   }
 }

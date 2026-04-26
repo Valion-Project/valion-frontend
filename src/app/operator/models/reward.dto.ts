@@ -5,4 +5,6 @@ export interface RewardDto {
   pointCost: number;
   visitCost: number;
   companyId: number;
+
+  requirementValue: number;
 }

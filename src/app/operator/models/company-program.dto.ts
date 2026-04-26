@@ -1,5 +1,5 @@
-import {CompanyDto} from "./company.dto";
 import {LoyaltyProgramDto} from "./loyalty-program.dto";
+import {CompanyDto} from "../../core/models/company.dto";
 
 export interface CompanyProgramDto {
   id: number;

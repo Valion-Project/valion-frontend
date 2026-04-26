@@ -1,7 +1,7 @@
 import {ClientDto} from "../../core/models/client.dto";
-import {CompanyDto} from "./company.dto";
 import {LevelDto} from "./level.dto";
 import {CompanyProgramDto} from "./company-program.dto";
+import {CompanyDto} from "../../core/models/company.dto";
 
 export interface CardDto {
   id: number;
@@ -11,4 +11,11 @@ export interface CardDto {
   level: LevelDto;
   companyProgram: CompanyProgramDto;
   client: ClientDto;
+
+  companyId: number;
+  clientId: number;
+  companyProgramId: number;
+
+  type: string;
+  amount: number;
 }

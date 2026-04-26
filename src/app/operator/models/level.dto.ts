@@ -1,4 +1,4 @@
-import {CompanyDto} from "./company.dto";
+import {CompanyDto} from "../../core/models/company.dto";
 
 export interface LevelDto {
   id: number;

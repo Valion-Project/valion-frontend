@@ -1,6 +1,5 @@
 import {ChangeDetectorRef, Component} from '@angular/core';
 import {UserDto} from "../../../models/user.dto";
-import {CompanyDto} from "../../../../operator/models/company.dto";
 import {UserProfileDto} from "../../../models/user-profile.dto";
 import {UserService} from "../../../services/user/user.service";
 import {UserAuxService} from "../../../../shared/services/user-aux/user-aux.service";
@@ -12,6 +11,7 @@ import {ErrorSnackBar} from "../../../../shared/pages/error-snack-bar/error-snac
 import {MatDialog, MatDialogConfig} from "@angular/material/dialog";
 import {CreateClientDialog} from "../../../dialogs/create-client-dialog/create-client-dialog";
 import {ClientDto} from "../../../models/client.dto";
+import {CompanyDto} from "../../../models/company.dto";
 
 @Component({
   selector: 'app-profile-operator',

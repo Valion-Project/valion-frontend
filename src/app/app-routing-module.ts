@@ -25,8 +25,6 @@ import {OnboardingClient} from "./onboarding/pages/onboarding-client/onboarding-
 import {CompleteProfile} from "./onboarding/pages/complete-profile/complete-profile";
 import {SearchClient} from "./operator/pages/search-client/search-client";
 import {InfoClient} from "./operator/pages/info-client/info-client";
-import {ClientLayout} from "./pages/client-layout/client-layout";
-import {WalletComponent} from "./pages/wallet/wallet";
 import {AssociatedStores} from "./client/pages/associated-stores/associated-stores";
 import {StoreDetail} from "./client/pages/store-detail/store-detail";
 import {storeIdExistsGuard} from "./client/guards/store-id-exists-guard";
@@ -46,14 +44,6 @@ const routes: Routes = [
 
   { path: 'onboarding/:id', component: OnboardingClient, canActivate: [noTokenGuard] },
   { path: 'complete-profile/:token', component: CompleteProfile, canActivate: [noTokenGuard] },
-
-  //Borrar
-  { path: 'client', component: ClientLayout,
-    children: [
-      { path: 'wallet', component: WalletComponent },
-      { path: '', redirectTo: 'wallet', pathMatch: 'full' },
-    ]
-  },
 
   {
     path: 'home/:role',

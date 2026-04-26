@@ -4,6 +4,8 @@ import {ContextOptions} from "../../../core/models/api-responses/user-profile-ap
 import {UserProfileDto} from "../../../core/models/user-profile.dto";
 import {BranchDto} from "../../../operator/models/branch.dto";
 import {ClientDto} from "../../../core/models/client.dto";
+import {CompanyDto} from "../../../core/models/company.dto";
+import {CardDto} from "../../../operator/models/card.dto";
 
 @Injectable({
   providedIn: 'root'
@@ -16,6 +18,9 @@ export class UserAuxService {
 
   private branch: BranchDto = {} as BranchDto;
   private client: ClientDto = {} as ClientDto;
+
+  private companyDetail: CompanyDto = {} as CompanyDto;
+  private cardDetail: CardDto = {} as CardDto;
 
   setUser(user: UserDto) {
     this.user = user;
@@ -61,6 +66,20 @@ export class UserAuxService {
     return this.client;
   }
 
+  setCompanyDetail(companyDetail: CompanyDto) {
+    this.companyDetail = companyDetail;
+  }
+  getCompanyDetail(): CompanyDto {
+    return this.companyDetail;
+  }
+
+  setCardDetail(cardDetail: CardDto) {
+    this.cardDetail = cardDetail;
+  }
+  getCardDetail(): CardDto {
+    return this.cardDetail;
+  }
+
   getPermissions(): string[] {
     return this.userProfile.profile.profilePermissions.map(pp => pp.permission.name);
   }
@@ -96,6 +115,8 @@ export class UserAuxService {
     this.userProfile = {} as UserProfileDto;
     this.branch = {} as BranchDto;
     this.client = {} as ClientDto;
+    this.companyDetail = {} as CompanyDto;
+    this.cardDetail = {} as CardDto;
   }
 
   partialSignOut() {
@@ -104,5 +125,7 @@ export class UserAuxService {
     this.userProfile = {} as UserProfileDto;
     this.branch = {} as BranchDto;
     this.client = {} as ClientDto;
+    this.companyDetail = {} as CompanyDto;
+    this.cardDetail = {} as CardDto;
   }
 }

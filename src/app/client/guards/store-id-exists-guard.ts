@@ -18,7 +18,8 @@ export const storeIdExistsGuard: CanActivateFn = (route) => {
   const companyIdParam = route.paramMap.get('id');
 
   return companyService.getById(Number(companyIdParam)).pipe(
-    map(() => {
+    map((response) => {
+      userAuxService.setCompanyDetail(response.company);
       return true;
     }),
     catchError((error: ErrorMessage) => {

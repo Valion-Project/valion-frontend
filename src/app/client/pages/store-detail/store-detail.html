@@ -5,116 +5,137 @@
         </button>
     </div>
     <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
-        <img [src]="store.banner" alt="Banner de la tienda" style="width: 100%; height: 200px; object-fit: cover;">
+        <img [src]="company.banner" alt="Banner de la tienda" style="width: 100%; height: 200px; object-fit: cover;">
         <div style="margin-top: -30px; display: flex; align-items: end; gap: 16px; background: white; padding: 16px; border-radius: 16px; width: 90%">
-                <img [src]="store.logo" alt="Logo" style="width: 100px; height: 100px; border-radius: 12px;">
+                <img [src]="company.logo" alt="Logo" style="width: 100px; height: 100px; border-radius: 12px;">
                 <div style="display: flex; flex-direction: column; gap: 10px">
-                    <h1 style="margin: 0">{{ store.name }}</h1>
-                    <p style="margin: 0">{{ store.category }}</p>
+                    <h1 style="margin: 0">{{ company.name }}</h1>
+                    <p style="margin: 0">{{ company.category }}</p>
                     <mat-chip-set>
-                        @for (program of store.programs; track program) {
-                            <mat-chip>{{ program }}</mat-chip>
+                        @for (companyProgram of company.companyPrograms; track companyProgram.id) {
+                            <mat-chip>{{ companyProgram.loyaltyProgram.name }}</mat-chip>
                         }
                     </mat-chip-set>
                 </div>
         </div>
     </div>
     <div class="detail-container">
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <h2 style="padding-left: 8px; border-left: 4px solid #c2185b; margin: 0">¿Cómo funciona?</h2>
-            <div class="info">
-                @if (store.programs.includes('Puntos')) {
-                    <mat-card style="background: white;">
-                        <mat-card-header>
-                            <mat-card-title>Programa de puntos</mat-card-title>
-                        </mat-card-header>
-                        <mat-card-content>
-                            <p>Gana puntos por cada compra y canjéalos por recompensas.</p>
-                        </mat-card-content>
-                    </mat-card>
-                }
-                @if (store.programs.includes('Visitas')) {
-                    <mat-card style="background: white;">
-                        <mat-card-header>
-                            <mat-card-title>Programa de visitas</mat-card-title>
-                        </mat-card-header>
-                        <mat-card-content>
-                            <p>Acumula visitas y consigue premios al completar objetivos.</p>
-                        </mat-card-content>
-                    </mat-card>
-                }
+        @if (dataLoaded === 1) {
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h2 style="padding-left: 8px; border-left: 4px solid #c2185b; margin: 0">¿Cómo funciona?</h2>
+                <div class="info">
+                    @if (company.pointProgram) {
+                        <mat-card style="background: white;">
+                            <mat-card-header>
+                                <mat-card-title>Programa de puntos</mat-card-title>
+                            </mat-card-header>
+                            <mat-card-content>
+                                <p>Gana puntos por cada compra y canjéalos por recompensas.</p>
+                            </mat-card-content>
+                        </mat-card>
+                    }
+                    @if (company.visitProgram) {
+                        <mat-card style="background: white;">
+                            <mat-card-header>
+                                <mat-card-title>Programa de visitas</mat-card-title>
+                            </mat-card-header>
+                            <mat-card-content>
+                                <p>Acumula visitas y consigue premios al completar objetivos.</p>
+                            </mat-card-content>
+                        </mat-card>
+                    }
+                </div>
             </div>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <h2 style="padding-left: 8px; border-left: 4px solid #c2185b; margin: 0">Programas</h2>
-            <div class="info">
-                @if (store.programs.includes('Puntos')) {
-                    <mat-card style="background: white">
-                        <mat-card-header>
-                            <mat-card-title>Programa de puntos</mat-card-title>
-                            <mat-card-subtitle>Gana puntos y ahorra</mat-card-subtitle>
-                        </mat-card-header>
-                        <mat-card-actions>
-                            @if (!store.pointsAffiliated) {
-                                <button matButton="filled" style="width: 100%" (click)="joinPointsProgram()">
-                                    Unirme al programa de puntos
-                                </button>
-                            } @else {
-                                <span style="display: flex; align-items: center; gap: 8px; color: #4caf50; width: 100%; justify-content: center;">
-                                    <mat-icon>check_circle</mat-icon> Ya estás afiliado
-                                </span>
-                            }
-                        </mat-card-actions>
-                    </mat-card>
-                }
-
-                @if (store.programs.includes('Visitas')) {
-                    <mat-card style="background: white">
-                        <mat-card-header>
-                            <mat-card-title>Programa de visitas</mat-card-title>
-                            <mat-card-subtitle>Premia tu fidelidad</mat-card-subtitle>
-                        </mat-card-header>
-                        <mat-card-actions>
-                            @if (!store.visitsAffiliated) {
-                                <button matButton="filled" style="width: 100%" (click)="joinVisitsProgram()">
-                                    Unirme al programa de visitas
-                                </button>
-                            } @else {
-                                <span style="display: flex; align-items: center; gap: 8px; color: #4caf50; width: 100%; justify-content: center;">
-                                    <mat-icon>check_circle</mat-icon> Ya estás afiliado
-                                </span>
-                            }
-                        </mat-card-actions>
-                    </mat-card>
-                }
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h2 style="padding-left: 8px; border-left: 4px solid #c2185b; margin: 0">Programas</h2>
+                <div class="info">
+                    @if (company.pointProgram) {
+                        <mat-card style="background: white">
+                            <mat-card-header>
+                                <mat-card-title>Programa de puntos</mat-card-title>
+                                <mat-card-subtitle>Gana puntos y ahorra</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-actions>
+                                @if (pointsAffiliated) {
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #4caf50; width: 100%; justify-content: center;">
+                                        <mat-icon>check_circle</mat-icon> Ya estás afiliado
+                                    </span>
+                                } @else {
+                                    <button matButton="filled" style="width: 100%" (click)="joinPointsProgram()">
+                                        Unirme al programa de puntos
+                                    </button>
+                                }
+                            </mat-card-actions>
+                        </mat-card>
+                    }
+                    @if (company.visitProgram) {
+                        <mat-card style="background: white">
+                            <mat-card-header>
+                                <mat-card-title>Programa de visitas</mat-card-title>
+                                <mat-card-subtitle>Premia tu fidelidad</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-actions>
+                                @if (visitsAffiliated) {
+                                    <span style="display: flex; align-items: center; gap: 8px; color: #4caf50; width: 100%; justify-content: center;">
+                                        <mat-icon>check_circle</mat-icon> Ya estás afiliado
+                                    </span>
+                                } @else {
+                                    <button matButton="filled" style="width: 100%" (click)="joinVisitsProgram()">
+                                        Unirme al programa de visitas
+                                    </button>
+                                }
+                            </mat-card-actions>
+                        </mat-card>
+                    }
+                </div>
             </div>
-        </div>
+        } @else if (dataLoaded === 0) {
+            <div style="display: flex; justify-content: center; margin: 20px 0">
+                <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+            </div>
+        } @else {
+            <div style="display: flex; flex-direction: column; align-items: center; margin: 20px 0">
+                <mat-icon>search_off</mat-icon>
+                <span>No se encontraron programas.</span>
+            </div>
+        }
         <div style="display: flex; flex-direction: column; gap: 10px;">
             <h2 style="padding-left: 8px; border-left: 4px solid #c2185b; margin: 0">Recompensas disponibles</h2>
-            <div class="rewards-grid">
-                @for (reward of store.rewards; track reward.id) {
-                    <mat-card style="background: white; display: flex; justify-content: space-between;">
-                        <mat-card-header>
-                            <mat-card-title>{{ reward.name }}</mat-card-title>
-                            <mat-card-subtitle style="color: gray">{{ reward.description }}</mat-card-subtitle>
-                        </mat-card-header>
-                        <mat-card-content>
-                            <div style="display: flex; flex-direction: column; gap: 4px;">
-                                @if (reward.pointsRequirement) {
-                                    <span style="display: flex; align-items: center; gap: 4px; color: #c2185b;">
-                                        <mat-icon style="font-size: 18px; width: 18px; height: 18px;">star</mat-icon> {{ reward.pointsRequirement }} puntos
-                                    </span>
-                                }
-                                @if (reward.visitsRequirement) {
-                                    <span style="display: flex; align-items: center; gap: 4px; color: #c2185b;">
-                                        <mat-icon style="font-size: 18px; width: 18px; height: 18px;">event_available</mat-icon> {{ reward.visitsRequirement }} visitas
-                                    </span>
-                                }
-                            </div>
-                        </mat-card-content>
-                    </mat-card>
-                }
-            </div>
+            @if (dataLoaded === 1) {
+                <div class="rewards-grid">
+                    @for (reward of rewards; track reward.id) {
+                        <mat-card style="background: white; display: flex; justify-content: space-between;">
+                            <mat-card-header>
+                                <mat-card-title>{{ reward.name }}</mat-card-title>
+                                <mat-card-subtitle style="color: gray">{{ reward.description }}</mat-card-subtitle>
+                            </mat-card-header>
+                            <mat-card-content>
+                                <div style="display: flex; flex-direction: column; gap: 4px;">
+                                    @if (reward.pointCost) {
+                                        <span style="display: flex; align-items: center; gap: 4px; color: #c2185b;">
+                                            <mat-icon style="font-size: 18px; width: 18px; height: 18px;">star</mat-icon> {{ reward.pointCost }} puntos
+                                        </span>
+                                    }
+                                    @if (reward.visitCost) {
+                                        <span style="display: flex; align-items: center; gap: 4px; color: #c2185b;">
+                                            <mat-icon style="font-size: 18px; width: 18px; height: 18px;">event_available</mat-icon> {{ reward.visitCost }} visitas
+                                        </span>
+                                    }
+                                </div>
+                            </mat-card-content>
+                        </mat-card>
+                    }
+                </div>
+            } @else if (dataLoaded === 0) {
+                <div style="display: flex; justify-content: center; margin: 20px 0">
+                    <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+                </div>
+            } @else {
+                <div style="display: flex; flex-direction: column; align-items: center; margin: 20px 0">
+                    <mat-icon>search_off</mat-icon>
+                    <span>No se encontraron recompensas.</span>
+                </div>
+            }
         </div>
     </div>
 </div>

@@ -1,12 +1,9 @@
-import { Component } from '@angular/core';
-
-interface Store {
-  id: number;
-  name: string;
-  category: string;
-  logo: string;
-  programs: string[];
-}
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {CompanyService} from "../../../core/services/company/company.service";
+import {ErrorMessage} from "../../../shared/models/error-message";
+import {ErrorSnackBar} from "../../../shared/pages/error-snack-bar/error-snack-bar";
+import {CompanyDto} from "../../../core/models/company.dto";
+import {MatSnackBar} from "@angular/material/snack-bar";
 
 @Component({
   selector: 'app-associated-stores',
@@ -14,42 +11,45 @@ interface Store {
   templateUrl: './associated-stores.html',
   styleUrl: './associated-stores.css',
 })
-export class AssociatedStores {
-  stores: Store[] = [
-    {
-      id: 1,
-      name: 'La Trattoria',
-      category: 'Restaurante Italiano',
-      logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
-      programs: ['Puntos', 'Visitas']
-    },
-    {
-      id: 2,
-      name: 'Coffee Break',
-      category: 'Cafetería',
-      logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
-      programs: ['Visitas']
-    },
-    {
-      id: 3,
-      name: 'Burger Joint',
-      category: 'Comida Rápida',
-      logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
-      programs: ['Puntos']
-    },
-    {
-      id: 4,
-      name: 'Sushi Zen',
-      category: 'Restaurante Japonés',
-      logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
-      programs: ['Puntos', 'Visitas']
-    },
-    {
-      id: 5,
-      name: 'Bakery House',
-      category: 'Panadería',
-      logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
-      programs: ['Visitas']
-    }
-  ];
+export class AssociatedStores implements OnInit {
+  dataLoaded: number = 0;
+
+  companies: CompanyDto[];
+
+  constructor(private companyService: CompanyService, private snackBar: MatSnackBar,
+              private cdr: ChangeDetectorRef) {
+    this.companies = [];
+  }
+
+  ngOnInit(): void {
+    this.refreshCompanies();
+  }
+
+  refreshCompanies() {
+    this.dataLoaded = 0;
+    this.companyService.getAll().subscribe({
+      next: (response) => {
+        this.dataLoaded = 1;
+        this.companies = response.companies;
+        this.companies = this.companies.map(company => {
+          return {
+            ...company,
+            logo: 'https://ingenieriademenu.com/wp-content/uploads/2022/04/Como-decorar-una-cafeteria-pequena-con-poco-dinero.jpg',
+            category: 'Restaurante Japonés'
+          }
+        });
+        this.cdr.detectChanges();
+      },
+      error: (error: ErrorMessage) => {
+        this.dataLoaded = -1;
+        this.cdr.detectChanges();
+        this.snackBar.openFromComponent(ErrorSnackBar, {
+          data: {
+            messages: error.message
+          },
+          duration: 2000
+        });
+      }
+    });
+  }
 }

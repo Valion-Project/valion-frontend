@@ -22,4 +22,12 @@ export class CardService extends BaseService<CardApiResponse, CardDto> {
       }
     }).pipe(catchError(this.handleError));
   }
+
+  getWalletByClientId(clientId: number): Observable<CardApiResponse> {
+    return this.http.get<CardApiResponse>(`${this.basePath}/wallet/${clientId}`, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    }).pipe(catchError(this.handleError));
+  }
 }

@@ -24,6 +24,10 @@
                 <mat-icon>storefront</mat-icon>
                 <span>Tiendas asociadas</span>
             </button>
+            <button matButton style="justify-content: flex-start" [routerLink]="['my-wallet']">
+                <mat-icon>credit_card</mat-icon>
+                <span>Mi billetera</span>
+            </button>
         </div>
         <div style="margin: 12px;">
             <button matButton="filled" (click)="signOut()" style="background-color: #ff6464; width: 100%;">
@@ -54,10 +58,10 @@
                     <span>Qr Personal</span>
                 </div>
             </button>
-            <button matButton [routerLink]="['associated-stores']">
+            <button matButton [routerLink]="['my-wallet']">
                 <div style="display: flex; flex-direction: column; align-items: center;">
-                    <mat-icon>storefront</mat-icon>
-                    <span>Tiendas</span>
+                    <mat-icon>account_balance_wallet</mat-icon>
+                    <span>Mi billetera</span>
                 </div>
             </button>
         </div>
