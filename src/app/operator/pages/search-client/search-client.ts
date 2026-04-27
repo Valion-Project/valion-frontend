@@ -4,7 +4,7 @@ import {UserAuxService} from "../../../shared/services/user-aux/user-aux.service
 import {MatSnackBar} from "@angular/material/snack-bar";
 import {ErrorMessage} from "../../../shared/models/error-message";
 import {ErrorSnackBar} from "../../../shared/pages/error-snack-bar/error-snack-bar";
-import {Router} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'app-search-client',
@@ -20,7 +20,7 @@ export class SearchClient {
 
   constructor(private clientService: ClientService, private userAuxService: UserAuxService,
               private snackBar: MatSnackBar, private cdr: ChangeDetectorRef,
-              private router: Router) {
+              private router: Router, private route: ActivatedRoute) {
     this.identificationNumber = "";
     this.companyId = this.userAuxService.getBranch().company.id;
   }
@@ -36,7 +36,7 @@ export class SearchClient {
           this.loading = false;
           this.snackBar.dismiss();
           this.cdr.detectChanges();
-          this.router.navigate(['/info-client', clientApiResponse.client.id]).then();
+          this.router.navigate(['../info-client', clientApiResponse.client.id], { relativeTo: this.route }).then();
         },
         error: (error: ErrorMessage) => {
           this.loading = false;
